@@ -1,0 +1,48 @@
+name: Build and deploy GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: '0 0 1 1 *'  # every 1 January: new years
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: mkettn/byzantine-cal
+          path: byzantine-cal
+      - name: Dependencies
+        run: sudo apt-get update && sudo apt-get install -y libyaml-cpp-dev libspdlog-dev libdocopt-dev nlohmann-json3-dev
+      - name: Build byzantine-cal
+        run: |
+          cmake -S byzantine-cal -B byzantine-cal/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build byzantine-cal/build -j"$(nproc)" --target byzantine-cal
+      - name: Generate the calendars
+        run: ./build.sh byzantine-cal/build/byzantine-cal
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

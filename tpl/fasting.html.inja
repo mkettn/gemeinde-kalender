@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ ui.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ escape_html(ui.title) }} {{ year }}</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header>
+<p class="noprint"><a href="../../index.html">&larr;</a></p>
+<h1>{{ escape_html(ui.title) }} {{ year }}</h1>
+<p>{% if offset_days == 13 %}{{ escape_html(ui.style_old) }}{% else %}{{ escape_html(ui.style_new) }}{% endif %} &middot; {{ escape_html(ui.pascha) }}: {{ pascha }}</p>
+<p class="noprint"><a href="fasting-{{ year }}.ics">{{ escape_html(ui.download) }}</a></p>
+</header>
+<ul class="legend">
+<li class="none"><span></span>{{ escape_html(ui.none) }}</li>
+<li class="no_meat"><span></span>{{ escape_html(ui.no_meat) }}</li>
+<li class="no_dairy"><span></span>{{ escape_html(ui.no_dairy) }}</li>
+<li class="no_fish"><span></span>{{ escape_html(ui.no_fish) }}</li>
+<li class="no_oil"><span></span>{{ escape_html(ui.no_oil) }}</li>
+</ul>
+<main>
+%% for month in months
+<section>
+<h2>{{ escape_html(month.name) }}</h2>
+<table>
+<thead>
+<tr><th>{{ escape_html(ui.date) }}</th><th>{{ escape_html(ui.weekday) }}</th><th>{{ escape_html(ui.fasting) }}</th><th>{{ escape_html(ui.reason) }}</th></tr>
+</thead>
+<tbody>
+%% for day in month.days
+<tr class="{{ day.fasting }}"><td>{{ day.day }}.</td><td>{{ escape_html(day.weekday_name) }}</td><td>{{ escape_html(at(ui, day.fasting)) }}</td><td>{{ escape_html(day.label) }}</td></tr>
+%% endfor
+</tbody>
+</table>
+</section>
+%% endfor
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Siehe fasting.en.yaml.
+name: Fastenregeln
+type: fasting
+lang: de_DE
+days:
+  - "06.01..24.12": {apply_to: "wed,fri", fasting: no_oil, title: "Mittwoch und Freitag"}
+  - "25.12..04.01": {fasting: none, title: "Weihnachten bis Theophanie (fastenfrei)"}
+  - "05.01": {fasting: no_oil, title: "Vorabend der Theophanie"}
+  # Triodion and Great Lent
+  - "p-69..p-63": {fasting: none, title: "Woche nach Zöllner und Pharisäer (fastenfrei)"}
+  - "p-55..p-49": {fasting: no_meat, title: "Käsewoche"}
+  - "p-48..p-1": {fasting: no_oil, title: "Große Fastenzeit"}
+  - "p-48..p-2": {apply_to: "sat,sun", fasting: no_fish, title: "Große Fastenzeit"}
+  - "p-7": {fasting: no_dairy, title: "Palmsonntag"}
+  - "25.03": {fasting: no_dairy, title: "Verkündigung an die Gottesgebärerin"}
+  - "p-6..p-1": {fasting: no_oil, title: "Karwoche"}
+  # Pascha to Pentecost
+  - "p..p+6": {fasting: none, title: "Osterwoche (fastenfrei)"}
+  - "p+7..p+48": {apply_to: "wed,fri", fasting: no_fish, title: "Osterzeit"}
+  - "p+49..p+55": {fasting: none, title: "Pfingstwoche (fastenfrei)"}
+  # Apostles' Fast
+  - "p+57..28.06": {fasting: no_fish, title: "Apostelfasten"}
+  - "p+57..28.06": {apply_to: "mon,wed,fri", fasting: no_oil, title: "Apostelfasten"}
+  - "p+57..28.06": {apply_to: "sat,sun", fasting: no_dairy, title: "Apostelfasten"}
+  - "24.06": {fasting: no_dairy, title: "Geburt Johannes des Täufers"}
+  - "28.06": {fasting: no_dairy, title: "Vorabend von Petrus und Paulus"}
+  # Dormition Fast and the feasts around it
+  - "01.08..14.08": {fasting: no_oil, title: "Marienfasten"}
+  - "01.08..14.08": {apply_to: "sat,sun", fasting: no_fish, title: "Marienfasten"}
+  - "06.08": {fasting: no_dairy, title: "Verklärung des Herrn"}
+  - "15.08": {fasting: no_dairy, title: "Entschlafung der Gottesgebärerin"}
+  - "29.08": {fasting: no_oil, title: "Enthauptung Johannes des Täufers"}
+  - "14.09": {fasting: no_fish, title: "Kreuzerhöhung"}
+  # Nativity Fast
+  - "15.11..24.12": {fasting: no_oil, title: "Weihnachtsfasten"}
+  - "15.11..24.12": {apply_to: "tue,thu", fasting: no_fish, title: "Weihnachtsfasten"}
+  - "15.11..24.12": {apply_to: "sat,sun", fasting: no_dairy, title: "Weihnachtsfasten"}
+  - "20.12..24.12": {apply_to: "sat,sun", fasting: no_fish, title: "Weihnachtsfasten"}
+  - "21.11": {fasting: no_dairy, title: "Einführung der Gottesgebärerin in den Tempel"}

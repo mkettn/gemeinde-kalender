@@ -1,0 +1,19 @@
+months: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+weekdays: [Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag]
+ui:
+  lang: de
+  date: Datum
+  weekday: Wochentag
+  fasting: Fasten
+  reason: Anlass
+  pascha: Pascha
+  title: Fastenkalender
+  style_old: Alter Stil (Julianisch)
+  style_new: Neuer Stil (Revidiert Julianisch)
+  download: Abonnieren / Herunterladen (iCalendar)
+  legend: Legende
+  none: Kein Fasten
+  no_meat: Kein Fleisch
+  no_dairy: Keine Milchprodukte oder Eier
+  no_fish: Kein Fisch
+  no_oil: Kein Öl oder Wein
