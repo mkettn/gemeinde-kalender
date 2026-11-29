@@ -1,7 +1,6 @@
 months: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
 weekdays: [Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag]
 ui:
-  lang: de
   date: Datum
   weekday: Wochentag
   fasting: Fasten
@@ -17,3 +16,10 @@ ui:
   no_dairy: Keine Milchprodukte oder Eier
   no_fish: Kein Fisch
   no_oil: Kein Öl oder Wein
+  wd_1: Mo
+  wd_2: Di
+  wd_3: Mi
+  wd_4: Do
+  wd_5: Fr
+  wd_6: Sa
+  wd_7: So

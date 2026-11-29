@@ -1,13 +1,16 @@
 # Gemeinde-Kalender
 
-Fasting calendar of the parish, generated with [byzantine-cal](https://github.com/mkettn/byzantine-cal)
-and published with GitHub Pages: old and new calendar, German and English, as HTML and iCalendar.
+Fasting calendar of the parish for the current year (old calendar, German), generated with
+[byzantine-cal](https://github.com/mkettn/byzantine-cal) and published with GitHub Pages
+as one HTML page with a grid of all months, plus an iCalendar file.
 
-- `entries/` the fasting rules (`fasting.de.yaml`, `fasting.en.yaml`; later items win on a day)
-- `project.yaml` the byzantine-cal project file, `tpl/` and `lang/` our templates and texts
-- `build.sh` generates the site into `site/`, `.github/workflows/pages.yml` builds and deploys it
+- `entries/fasting.de.yaml` the fasting rules (later items win on a day)
+- `project.yaml` the byzantine-cal project file, `tpl/` the templates, `lang/` the texts
+- `.github/workflows/pages.yml` installs the byzantine-cal release, runs it once and deploys `site/`
 
-Locally: install a byzantine-cal release (see its README, extract to /usr/local), then `./build.sh byzantine-cal`.
+Locally, with a byzantine-cal release installed in `/usr/local`:
+`byzantine-cal --year=2026 --old --lang=de_DE --output-dir=site project.yaml`.
+For the new calendar leave out `--old`.
 
 Known limitation: the feast-day exceptions in the Apostles' Fast (24.06, 28.06) are also set in years
 where the fast is shorter than that (new calendar, very late Pascha).
