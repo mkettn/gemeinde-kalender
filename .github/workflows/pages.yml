@@ -21,18 +21,17 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: mkettn/byzantine-cal
-          path: byzantine-cal
-      - name: Dependencies
-        run: sudo apt-get update && sudo apt-get install -y libyaml-cpp-dev libspdlog-dev libdocopt-dev nlohmann-json3-dev
-      - name: Build byzantine-cal
+      - name: Install byzantine-cal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BCAL_VERSION: v0.1.0
         run: |
-          cmake -S byzantine-cal -B byzantine-cal/build -DCMAKE_BUILD_TYPE=Release
-          cmake --build byzantine-cal/build -j"$(nproc)" --target byzantine-cal
+          sudo apt-get update && sudo apt-get install -y libyaml-cpp0.8 libspdlog1.12 libdocopt0
+          gh release download "$BCAL_VERSION" --repo mkettn/byzantine-cal --pattern '*-linux-amd64.tar.gz'
+          sudo tar -C /usr/local -xzf byzantine-cal-*-linux-amd64.tar.gz
+          byzantine-cal --version
       - name: Generate the calendars
-        run: ./build.sh byzantine-cal/build/byzantine-cal
+        run: ./build.sh byzantine-cal
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
