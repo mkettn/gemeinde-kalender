@@ -1,7 +1,9 @@
-# Used by build.sh: the shipped templates and languages (release install, /usr/local) come after ours.
+# Run: byzantine-cal --year=<year> --old --lang=de_DE --output-dir=site project.yaml
+# Our templates and texts come first, the ones of the release (installed in /usr/local) after them.
 template_dir: [tpl, /usr/local/lib/byzantine-cal/tpl]
 lang_dir: [lang, /usr/local/lib/byzantine-cal/lang]
+language: de_DE
 entries: [entries]
 outputs:
-  - {backend: fasting, template: fasting.html.inja, file: fasting-$year.html}
-  - {backend: fasting, template: fasting.ics.inja, file: fasting-$year.ics, line_mode: crlf}
+  - {backend: fasting, template: calendar.html.inja, file: index.html}
+  - {backend: fasting, template: fasting.ics.inja, file: fasting.ics, line_mode: crlf}

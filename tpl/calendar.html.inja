@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ escape_html(ui.title) }} {{ year }}</title>
+<style>
+:root { --none:#fff; --no_meat:#ffa500; --no_dairy:#add8e6; --no_fish:#da70d6; --no_oil:#f00; --fg:#000; --bg:#fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --none:#222; --no_meat:#a56a00; --no_dairy:#1d4a73; --no_fish:#6d2f78; --no_oil:#a11; --fg:#eee; --bg:#151515; }
+}
+body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); max-width: 64rem; margin: 0 auto; padding: 0 1rem 2rem; }
+h1, header p { text-align: center; }
+a { color: inherit; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .5rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #888; text-align: right; padding: .1rem .3rem; height: 1.6em; width: 14%; }
+td.empty { background: #8883; }
+.none { background: var(--none); }
+.no_meat { background: var(--no_meat); }
+.no_dairy { background: var(--no_dairy); }
+.no_fish { background: var(--no_fish); }
+.no_oil { background: var(--no_oil); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: center; padding: 0; }
+.legend span { display: inline-block; width: 1em; height: 1em; border: 1px solid #888; margin-right: .4em; vertical-align: -.1em; }
+@media print { .noprint { display: none; } body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+<h1>{{ escape_html(ui.title) }} {{ year }}</h1>
+<p>{% if offset_days == 13 %}{{ escape_html(ui.style_old) }}{% else %}{{ escape_html(ui.style_new) }}{% endif %} &middot; {{ escape_html(ui.pascha) }}: {{ pascha }}</p>
+<p class="noprint"><a href="fasting.ics">{{ escape_html(ui.download) }}</a></p>
+</header>
+<div class="grid">
+%% for month in months
+%% set d0 = at(month.days, 0)
+%% set first = (d0.weekday - d0.day + 35) % 7
+%% set mlen = at([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], month.number - 1)
+%% if month.number == 2 and year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+%% set mlen = 29
+%% endif
+<table>
+<tr><th colspan="7">{{ escape_html(month.name) }}</th></tr>
+<tr>
+%% for k in ["wd_1", "wd_2", "wd_3", "wd_4", "wd_5", "wd_6", "wd_7"]
+<th>{{ at(ui, k) }}</th>
+%% endfor
+</tr>
+%% set cells = 28
+%% if first + mlen > 35
+%% set cells = 42
+%% else if first + mlen > 28
+%% set cells = 35
+%% endif
+%% for i in range(cells)
+%% set n = i - first + 1
+{% if i % 7 == 0 %}<tr>{% endif %}
+%% if n < 1 or n > mlen
+<td class="empty"></td>
+%% else
+<td class="{% for d in month.days %}{% if d.day == n %}{{ d.fasting }}{% endif %}{% endfor %}" title="{% for d in month.days %}{% if d.day == n %}{{ escape_html(d.label) }}{% endif %}{% endfor %}">{{ n }}</td>
+%% endif
+{% if i % 7 == 6 %}</tr>{% endif %}
+%% endfor
+</table>
+%% endfor
+</div>
+<ul class="legend">
+<li><span class="none"></span>{{ escape_html(ui.none) }}</li>
+<li><span class="no_meat"></span>{{ escape_html(ui.no_meat) }}</li>
+<li><span class="no_dairy"></span>{{ escape_html(ui.no_dairy) }}</li>
+<li><span class="no_fish"></span>{{ escape_html(ui.no_fish) }}</li>
+<li><span class="no_oil"></span>{{ escape_html(ui.no_oil) }}</li>
+</ul>
+</body>
+</html>
