@@ -12,6 +12,7 @@
 body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); max-width: 64rem; margin: 0 auto; padding: 0 1rem 2rem; }
 h1, header p { text-align: center; }
 a { color: inherit; }
+td a { font-weight: bold; text-decoration: underline dotted; display: block; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .5rem; }
 table { border-collapse: collapse; width: 100%; }
 th, td { border: 1px solid #888; text-align: right; padding: .1rem .3rem; height: 1.6em; width: 14%; }
@@ -40,7 +41,7 @@ td.empty { background: #8883; }
 <header>
 <h1>{{ escape_html(ui.title) }} {{ year }}</h1>
 <p>{% if offset_days == 13 %}{{ escape_html(ui.style_old) }}{% else %}{{ escape_html(ui.style_new) }}{% endif %} &middot; {{ escape_html(ui.pascha) }}: {{ pascha }}</p>
-<p class="noprint"><a href="fasting.ics">{{ escape_html(ui.download) }}</a></p>
+<p class="noprint"><a href="entries.html">{{ escape_html(ui.entries) }}</a> &middot; <a href="fasting.ics">{{ escape_html(ui.download) }}</a></p>
 </header>
 <div class="grid">
 %% for month in months
@@ -57,7 +58,11 @@ td.empty { background: #8883; }
 %% if cell
 %% set rule = ""
 %% set label = ""
+%% set linked = false
 %% for e in cell.entries
+%% if e.type != "fasting"
+%% set linked = true
+%% endif
 %% if existsIn(e.data, "fasting")
 %% set rule = dump(e.data.fasting)
 %% if e.title != ""
@@ -67,7 +72,7 @@ td.empty { background: #8883; }
 %% endif
 %% endif
 %% endfor
-<td class="{{ rule }}" title="{{ escape_html(label) }}">{{ cell.day }}</td>
+<td class="{{ rule }}" title="{{ escape_html(label) }}">{% if linked %}<a href="entries.html#{{ cell.date }}">{{ cell.day }}</a>{% else %}{{ cell.day }}{% endif %}</td>
 %% else
 <td class="empty"></td>
 %% endif

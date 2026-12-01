@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ escape_html(ui.entries) }} {{ year }}</title>
+<style>
+:root { --fg:#000; --bg:#fff; --hl:#ffef9a; }
+@media (prefers-color-scheme: dark) { :root { --fg:#eee; --bg:#151515; --hl:#6b5d00; } }
+body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); max-width: 44rem; margin: 0 auto; padding: 0 1rem 2rem; }
+h1, header p { text-align: center; }
+a { color: inherit; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: center; margin: 1rem 0; }
+h2 { margin: 1.5rem 0 .3rem; border-bottom: 1px solid #888; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { padding: .3rem .4rem; }
+li:target { background: var(--hl); }
+.date { display: inline-block; width: 12rem; color: #888; }
+.type { font-size: .8em; color: #888; margin-left: .5em; }
+details p { margin: .3rem 0 .3rem 12rem; white-space: pre-wrap; }
+@media print { .noprint { display: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>{{ escape_html(ui.entries) }} {{ year }}</h1>
+<p>{% if offset_days == 13 %}{{ escape_html(ui.style_old) }}{% else %}{{ escape_html(ui.style_new) }}{% endif %}</p>
+<p class="noprint"><a href="index.html">{{ escape_html(ui.title) }}</a></p>
+</header>
+<nav class="noprint">
+%% for month in months
+%% if length(month.days) > 0
+<a href="#m{{ month.number }}">{{ escape_html(month.name) }}</a>
+%% endif
+%% endfor
+</nav>
+%% for month in months
+%% if length(month.days) > 0
+<section id="m{{ month.number }}">
+<h2>{{ escape_html(month.name) }}</h2>
+<ul>
+%% for day in month.days
+%% for e in day.entries
+<li {% if loop.is_first %}id="{{ day.date }}"{% endif %}>
+%% if e.description != ""
+<details><summary><span class="date">{{ day.day }}. {{ escape_html(month.name) }}, {{ escape_html(day.weekday_name) }}</span>{{ escape_html(e.summary) }}<span class="type">{{ escape_html(e.type) }}</span></summary>
+<p>{{ escape_html(e.description) }}</p>
+</details>
+%% else
+<span class="date">{{ day.day }}. {{ escape_html(month.name) }}, {{ escape_html(day.weekday_name) }}</span>{{ escape_html(e.summary) }}<span class="type">{{ escape_html(e.type) }}</span>
+%% endif
+</li>
+%% endfor
+%% endfor
+</ul>
+</section>
+%% endif
+%% endfor
+</body>
+</html>

@@ -5,6 +5,7 @@ Fasting calendar of the parish for the current year (old calendar, German), gene
 as one HTML page with a grid of all months, plus an iCalendar file.
 
 - `entries/fasting.de.yaml` the fasting rules (later items win on a day)
+- `entries/feasts.de.yaml`, `entries/*.md` saints and events: they are listed in `entries.html`, and a day with one is a link in the calendar. Add yours there (see byzantine-cal `docs/entries.md`); `type: saint` or `type: event` puts them in the list
 - `project.yaml` the byzantine-cal project file, `tpl/` the templates, `lang/` the texts
 - `.github/workflows/pages.yml` installs the byzantine-cal release, runs it once and deploys `site/`
 
