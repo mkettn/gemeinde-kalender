@@ -5,5 +5,5 @@ lang_dir: [lang, /usr/local/lib/byzantine-cal/lang]
 language: de_DE
 entries: [entries]
 outputs:
-  - {backend: fasting, template: calendar.html.inja, file: index.html}
-  - {backend: fasting, template: fasting.ics.inja, file: fasting.ics, line_mode: crlf}
+  - {backend: calendar, template: calendar.html.inja, file: index.html}
+  - {backend: calendar, template: fasting.ics.inja, file: fasting.ics, line_mode: crlf}
