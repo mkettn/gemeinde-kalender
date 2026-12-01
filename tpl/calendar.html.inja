@@ -44,12 +44,6 @@ td.empty { background: #8883; }
 </header>
 <div class="grid">
 %% for month in months
-%% set d0 = at(month.days, 0)
-%% set first = (d0.weekday - d0.day + 35) % 7
-%% set mlen = at([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], month.number - 1)
-%% if month.number == 2 and year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
-%% set mlen = 29
-%% endif
 <table>
 <tr><th colspan="7">{{ escape_html(month.name) }}</th></tr>
 <tr>
@@ -57,21 +51,28 @@ td.empty { background: #8883; }
 <th>{{ at(ui, k) }}</th>
 %% endfor
 </tr>
-%% set cells = 28
-%% if first + mlen > 35
-%% set cells = 42
-%% else if first + mlen > 28
-%% set cells = 35
-%% endif
-%% for i in range(cells)
-%% set n = i - first + 1
-{% if i % 7 == 0 %}<tr>{% endif %}
-%% if n < 1 or n > mlen
-<td class="empty"></td>
+%% for week in month.weeks
+<tr>
+%% for cell in week
+%% if cell
+%% set rule = ""
+%% set label = ""
+%% for e in cell.entries
+%% if existsIn(e.data, "fasting")
+%% set rule = dump(e.data.fasting)
+%% if e.title != ""
+%% set label = e.title
 %% else
-<td class="{% for d in month.days %}{% if d.day == n %}{{ d.fasting }}{% endif %}{% endfor %}" title="{% for d in month.days %}{% if d.day == n %}{{ escape_html(d.label) }}{% endif %}{% endfor %}">{{ n }}</td>
+%% set label = e.name
 %% endif
-{% if i % 7 == 6 %}</tr>{% endif %}
+%% endif
+%% endfor
+<td class="{{ rule }}" title="{{ escape_html(label) }}">{{ cell.day }}</td>
+%% else
+<td class="empty"></td>
+%% endif
+%% endfor
+</tr>
 %% endfor
 </table>
 %% endfor
