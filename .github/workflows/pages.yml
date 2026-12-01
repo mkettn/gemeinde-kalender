@@ -30,8 +30,11 @@ jobs:
           gh release download "$BCAL_VERSION" --repo mkettn/byzantine-cal --pattern '*-linux-amd64.tar.gz'
           sudo tar -C /usr/local -xzf byzantine-cal-*-linux-amd64.tar.gz
           byzantine-cal --version
-      - name: Generate the calendar
-        run: byzantine-cal --year="$(date +%Y)" --old --lang=de_DE --output-dir=site project.yaml
+      - name: Generate the calendars (one run per language)
+        run: |
+          mkdir site && cp index.html site/
+          byzantine-cal --year="$(date +%Y)" --old --lang=de_DE --output-dir=site/de project.yaml
+          byzantine-cal --year="$(date +%Y)" --old --lang=en_US --output-dir=site/en project.yaml
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

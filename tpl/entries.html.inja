@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ ui.lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,6 +22,7 @@ details p { margin: .3rem 0 .3rem 12rem; white-space: pre-wrap; }
 </style>
 </head>
 <body>
+{% set page = "entries.html" %}
 {% include "tpl/nav.html.inja" %}
 <header>
 <h1>{{ escape_html(ui.entries) }} {{ year }}</h1>

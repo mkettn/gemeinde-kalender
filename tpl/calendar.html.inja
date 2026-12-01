@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ ui.lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,6 +38,7 @@ td.empty { background: #8883; }
 </style>
 </head>
 <body>
+{% set page = "index.html" %}
 {% include "tpl/nav.html.inja" %}
 <header>
 <h1>{{ escape_html(ui.title) }} {{ year }}</h1>

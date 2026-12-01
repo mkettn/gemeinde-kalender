@@ -1,0 +1,50 @@
+# Starting set of feasts as an example. Dates are in the old calendar (Julian), --old shifts them.
+name: Theophany
+type: event
+lang: en_US
+days: ["06.01"]
+---
+name: Annunciation of the Theotokos
+type: event
+lang: en_US
+days: ["25.03"]
+---
+name: Palm Sunday
+type: event
+lang: en_US
+days: ["p-7"]
+---
+name: Pascha
+type: event
+lang: en_US
+days: ["p"]
+---
+name: Ascension of the Lord
+type: event
+lang: en_US
+days: ["p+39"]
+---
+name: Pentecost
+type: event
+lang: en_US
+days: ["p+49"]
+---
+name: Transfiguration of the Lord
+type: event
+lang: en_US
+days: ["06.08"]
+---
+name: Dormition of the Theotokos
+type: event
+lang: en_US
+days: ["15.08"]
+---
+name: Exaltation of the Cross
+type: event
+lang: en_US
+days: ["14.09"]
+---
+name: Nativity of Christ
+type: event
+lang: en_US
+days: ["25.12"]

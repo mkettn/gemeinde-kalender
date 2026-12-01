@@ -1,0 +1,29 @@
+months: [January, February, March, April, May, June, July, August, September, October, November, December]
+weekdays: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+ui:
+  lang: en
+  date: Date
+  weekday: Weekday
+  fasting: Fasting
+  reason: Reason
+  pascha: Pascha
+  title: Fasting calendar
+  style_old: Old calendar (Julian)
+  style_new: New calendar (Revised Julian)
+  download: Subscribe / download (iCalendar)
+  legend: Legend
+  none: No fasting
+  no_meat: No meat
+  no_dairy: No dairy products or eggs
+  no_fish: No fish
+  no_oil: No oil or wine
+  wd_1: Mo
+  wd_2: Tu
+  wd_3: We
+  wd_4: Th
+  wd_5: Fr
+  wd_6: Sa
+  wd_7: Su
+  entries: Entries
+  other_dir: de
+  other_name: Deutsch
