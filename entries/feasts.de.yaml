@@ -1,0 +1,51 @@
+# Starting set of feasts as an example. Dates are in the old calendar (Julian), --old shifts them.
+# A longer entry with a description is a .md file, see byzantine-cal docs/entries.md.
+name: Theophanie
+type: event
+lang: de_DE
+days: ["06.01"]
+---
+name: Verkündigung an die Gottesgebärerin
+type: event
+lang: de_DE
+days: ["25.03"]
+---
+name: Palmsonntag
+type: event
+lang: de_DE
+days: ["p-7"]
+---
+name: Pascha
+type: event
+lang: de_DE
+days: ["p"]
+---
+name: Himmelfahrt des Herrn
+type: event
+lang: de_DE
+days: ["p+39"]
+---
+name: Pfingsten
+type: event
+lang: de_DE
+days: ["p+49"]
+---
+name: Verklärung des Herrn
+type: event
+lang: de_DE
+days: ["06.08"]
+---
+name: Entschlafung der Gottesgebärerin
+type: event
+lang: de_DE
+days: ["15.08"]
+---
+name: Kreuzerhöhung
+type: event
+lang: de_DE
+days: ["14.09"]
+---
+name: Geburt Christi
+type: event
+lang: de_DE
+days: ["25.12"]
