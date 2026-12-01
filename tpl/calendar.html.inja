@@ -38,10 +38,10 @@ td.empty { background: #8883; }
 </style>
 </head>
 <body>
+{% include "tpl/nav.html.inja" %}
 <header>
 <h1>{{ escape_html(ui.title) }} {{ year }}</h1>
 <p>{% if offset_days == 13 %}{{ escape_html(ui.style_old) }}{% else %}{{ escape_html(ui.style_new) }}{% endif %} &middot; {{ escape_html(ui.pascha) }}: {{ pascha }}</p>
-<p class="noprint"><a href="entries.html">{{ escape_html(ui.entries) }}</a> &middot; <a href="fasting.ics">{{ escape_html(ui.download) }}</a></p>
 </header>
 <div class="grid">
 %% for month in months

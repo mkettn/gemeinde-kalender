@@ -10,7 +10,7 @@
 body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); max-width: 44rem; margin: 0 auto; padding: 0 1rem 2rem; }
 h1, header p { text-align: center; }
 a { color: inherit; }
-nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: center; margin: 1rem 0; }
+nav.months { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: center; margin: 1rem 0; }
 h2 { margin: 1.5rem 0 .3rem; border-bottom: 1px solid #888; }
 ul { list-style: none; padding: 0; margin: 0; }
 li { padding: .3rem .4rem; }
@@ -22,12 +22,12 @@ details p { margin: .3rem 0 .3rem 12rem; white-space: pre-wrap; }
 </style>
 </head>
 <body>
+{% include "tpl/nav.html.inja" %}
 <header>
 <h1>{{ escape_html(ui.entries) }} {{ year }}</h1>
 <p>{% if offset_days == 13 %}{{ escape_html(ui.style_old) }}{% else %}{{ escape_html(ui.style_new) }}{% endif %}</p>
-<p class="noprint"><a href="index.html">{{ escape_html(ui.title) }}</a></p>
 </header>
-<nav class="noprint">
+<nav class="months noprint">
 %% for month in months
 %% if length(month.days) > 0
 <a href="#m{{ month.number }}">{{ escape_html(month.name) }}</a>

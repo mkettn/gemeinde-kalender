@@ -1,0 +1,11 @@
+<style>
+.site { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; justify-content: center; padding: .6rem 0; border-bottom: 1px solid #888; margin-bottom: 1rem; }
+.site a { text-decoration: none; font-weight: bold; }
+.site a:hover { text-decoration: underline; }
+.site a.current { text-decoration: underline; }
+</style>
+<nav class="site noprint">
+<a href="index.html">{{ escape_html(ui.title) }}</a>
+<a href="entries.html">{{ escape_html(ui.entries) }}</a>
+<a href="fasting.ics">{{ escape_html(ui.download) }}</a>
+</nav>
