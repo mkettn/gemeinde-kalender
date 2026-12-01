@@ -17,7 +17,6 @@ li { padding: .3rem .4rem; }
 li:target { background: var(--hl); }
 .date { display: inline-block; width: 12rem; color: #888; }
 .type { font-size: .8em; color: #888; margin-left: .5em; }
-details p { margin: .3rem 0 .3rem 12rem; white-space: pre-wrap; }
 @media print { .noprint { display: none; } }
 </style>
 </head>
@@ -43,10 +42,8 @@ details p { margin: .3rem 0 .3rem 12rem; white-space: pre-wrap; }
 %% for day in month.days
 %% for e in day.entries
 <li {% if loop.is_first %}id="{{ day.date }}"{% endif %}>
-%% if e.description != ""
-<details><summary><span class="date">{{ day.day }}. {{ escape_html(month.name) }}, {{ escape_html(day.weekday_name) }}</span>{{ escape_html(e.summary) }}<span class="type">{{ escape_html(e.type) }}</span></summary>
-<p>{{ escape_html(e.description) }}</p>
-</details>
+%% if e.description != "" and existsIn(e.fields, "slug")
+<span class="date">{{ day.day }}. {{ escape_html(month.name) }}, {{ escape_html(day.weekday_name) }}</span><a href="{{ e.fields.slug }}.html">{{ escape_html(e.summary) }}</a><span class="type">{{ escape_html(e.type) }}</span>
 %% else
 <span class="date">{{ day.day }}. {{ escape_html(month.name) }}, {{ escape_html(day.weekday_name) }}</span>{{ escape_html(e.summary) }}<span class="type">{{ escape_html(e.type) }}</span>
 %% endif

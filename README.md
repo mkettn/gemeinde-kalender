@@ -4,7 +4,7 @@ Fasting calendar of the parish for the current year (old calendar, German and En
 [byzantine-cal](https://github.com/mkettn/byzantine-cal) and published with GitHub Pages
 as one HTML page with a grid of all months, plus an iCalendar file.
 
-- `entries/*.de.*` and `entries/*.en.*`: one file per language (the `lang` field selects it), `lang/` the texts. byzantine-cal runs once per language, into `site/de` and `site/en`; `index.html` forwards to the language of the browser
+- `entries/*.de.*` and `entries/*.en.*`: one file per language (the `lang` field selects it), `lang/` the texts. byzantine-cal runs once per language, into `site/de` and `site/en`; `entry_pages.py` is the second step: an entry with a description and a `slug` gets its own page (`site/de/<slug>.html`), the Markdown is rendered with pandoc; `index.html` forwards to the language of the browser
 - `entries/fasting.*.yaml` the fasting rules (later items win on a day)
 - `entries/feasts.de.yaml`, `entries/*.md` saints and events: they are listed in `entries.html`, and a day with one is a link in the calendar. Add yours there (see byzantine-cal `docs/entries.md`); `type: saint` or `type: event` puts them in the list
 - `project.yaml` the byzantine-cal project file, `tpl/` the templates (`nav.html.inja` is the navigation bar, included by the pages with `{% include "tpl/nav.html.inja" %}`: run byzantine-cal from the repository root, because inja looks the file up relative to the working directory), `lang/` the texts

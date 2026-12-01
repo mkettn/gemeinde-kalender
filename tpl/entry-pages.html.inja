@@ -1,0 +1,33 @@
+%% for day in days
+%% for e in day.entries
+%% if e.description != "" and existsIn(e.fields, "slug")
+<!--page: {{ e.fields.slug }}.html-->
+<!DOCTYPE html>
+<html lang="{{ ui.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ escape_html(e.name) }}</title>
+<style>
+:root { --fg:#000; --bg:#fff; }
+@media (prefers-color-scheme: dark) { :root { --fg:#eee; --bg:#151515; } }
+body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); max-width: 44rem; margin: 0 auto; padding: 0 1rem 2rem; line-height: 1.5; }
+a { color: inherit; }
+.date { color: #888; }
+@media print { .noprint { display: none; } }
+</style>
+</head>
+<body>
+{% set page = e.fields.slug + ".html" %}
+{% include "tpl/nav.html.inja" %}
+<h1>{{ escape_html(e.name) }}</h1>
+<p class="date">{{ day.day }}. {{ at(months, day.month - 1).name }}{% if e.title != "" %}&ensp;&middot;&ensp;{{ escape_html(e.title) }}{% endif %}</p>
+<!--md-->
+{{ e.description }}
+<!--/md-->
+<p class="noprint"><a href="entries.html#{{ day.date }}">&larr; {{ escape_html(ui.entries) }}</a></p>
+</body>
+</html>
+%% endif
+%% endfor
+%% endfor

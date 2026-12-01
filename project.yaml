@@ -7,4 +7,5 @@ entries: [entries]
 outputs:
   - {backend: calendar, template: calendar.html.inja, file: index.html}
   - {backend: calendar, template: entries.html.inja, file: entries.html, filter: {type: [saint, event]}}
+  - {backend: calendar, template: entry-pages.html.inja, file: entry-pages.txt, filter: {type: [saint, event]}}
   - {backend: calendar, template: fasting.ics.inja, file: fasting.ics, line_mode: crlf}
