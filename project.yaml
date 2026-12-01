@@ -1,4 +1,4 @@
-# Run: byzantine-cal --year=<year> --old --lang=de_DE --output-dir=site project.yaml
+# Run (twice, once per language): byzantine-cal --year=<year> --old --lang=de_DE --output-dir=site/de project.yaml
 # Our templates and texts come first, the ones of the release (installed in /usr/local) after them.
 template_dir: [tpl, /usr/local/lib/byzantine-cal/tpl]
 lang_dir: [lang, /usr/local/lib/byzantine-cal/lang]

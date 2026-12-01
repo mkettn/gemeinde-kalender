@@ -8,4 +8,5 @@
 <a href="index.html">{{ escape_html(ui.title) }}</a>
 <a href="entries.html">{{ escape_html(ui.entries) }}</a>
 <a href="fasting.ics">{{ escape_html(ui.download) }}</a>
+<a href="../{{ ui.other_dir }}/{{ page }}" lang="{{ ui.other_dir }}">{{ escape_html(ui.other_name) }}</a>
 </nav>

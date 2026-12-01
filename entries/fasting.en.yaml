@@ -1,0 +1,40 @@
+# Later items win over earlier ones on the same day, so the general rules come first.
+# Dates are Julian-style fixed dates (shifted by 13 days with --old) or relative to Pascha (p).
+name: Fasting rules
+type: fasting
+lang: en_US
+days:
+  - "06.01..24.12": {apply_to: "wed,fri", fasting: no_oil, title: Wednesday and Friday}
+  - "25.12..04.01": {fasting: none, title: Nativity to Theophany (fast-free)}
+  - "05.01": {fasting: no_oil, title: Eve of Theophany}
+  # Triodion and Great Lent
+  - "p-69..p-63": {fasting: none, title: Week after the Publican and Pharisee (fast-free)}
+  - "p-55..p-49": {fasting: no_meat, title: Cheesefare week}
+  - "p-48..p-1": {fasting: no_oil, title: Great Lent}
+  - "p-48..p-2": {apply_to: "sat,sun", fasting: no_fish, title: Great Lent}
+  - "p-7": {fasting: no_dairy, title: Palm Sunday}
+  - "25.03": {fasting: no_dairy, title: Annunciation of the Theotokos}
+  - "p-6..p-1": {fasting: no_oil, title: Holy Week}
+  # Pascha to Pentecost
+  - "p..p+6": {fasting: none, title: Bright Week (fast-free)}
+  - "p+7..p+48": {apply_to: "wed,fri", fasting: no_fish, title: Paschal season}
+  - "p+49..p+55": {fasting: none, title: Week of Pentecost (fast-free)}
+  # Apostles' Fast
+  - "p+57..28.06": {fasting: no_fish, title: "Apostles' Fast"}
+  - "p+57..28.06": {apply_to: "mon,wed,fri", fasting: no_oil, title: "Apostles' Fast"}
+  - "p+57..28.06": {apply_to: "sat,sun", fasting: no_dairy, title: "Apostles' Fast"}
+  - "24.06": {fasting: no_dairy, title: Nativity of John the Baptist}
+  - "28.06": {fasting: no_dairy, title: Eve of Sts Peter and Paul}
+  # Dormition Fast and the feasts around it
+  - "01.08..14.08": {fasting: no_oil, title: Dormition Fast}
+  - "01.08..14.08": {apply_to: "sat,sun", fasting: no_fish, title: Dormition Fast}
+  - "06.08": {fasting: no_dairy, title: Transfiguration of the Lord}
+  - "15.08": {fasting: no_dairy, title: Dormition of the Theotokos}
+  - "29.08": {fasting: no_oil, title: Beheading of John the Baptist}
+  - "14.09": {fasting: no_fish, title: Exaltation of the Cross}
+  # Nativity Fast
+  - "15.11..24.12": {fasting: no_oil, title: Nativity Fast}
+  - "15.11..24.12": {apply_to: "tue,thu", fasting: no_fish, title: Nativity Fast}
+  - "15.11..24.12": {apply_to: "sat,sun", fasting: no_dairy, title: Nativity Fast}
+  - "20.12..24.12": {apply_to: "sat,sun", fasting: no_fish, title: Nativity Fast}
+  - "21.11": {fasting: no_dairy, title: Entry of the Theotokos into the Temple}
