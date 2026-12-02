@@ -1,6 +1,5 @@
 ---
 name: Nikolaus von Myra
-slug: nikolaus
 type: saint
 lang: de_DE
 days:

@@ -2,6 +2,7 @@ months: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Okto
 weekdays: [Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag]
 ui:
   lang: de
+  lang_file: de_DE
   date: Datum
   weekday: Wochentag
   fasting: Fasten

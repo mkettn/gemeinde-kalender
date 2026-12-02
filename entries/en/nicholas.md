@@ -1,6 +1,5 @@
 ---
 name: Nicholas of Myra
-slug: nikolaus
 type: saint
 lang: en_US
 days:
