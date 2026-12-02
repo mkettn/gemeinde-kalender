@@ -3,8 +3,9 @@
 template_dir: [tpl, /usr/local/lib/byzantine-cal/tpl]
 lang_dir: [lang, /usr/local/lib/byzantine-cal/lang]
 language: de_DE
-entries: [entries]
+entries: [entries/de, entries/en]
 outputs:
   - {backend: calendar, template: calendar.html.inja, file: index.html}
   - {backend: calendar, template: entries.html.inja, file: entries.html, filter: {type: [saint, event]}}
+  - {backend: files, template: pages.sh.inja, file: pages.sh, filter: {type: [saint, event]}}
   - {backend: calendar, template: fasting.ics.inja, file: fasting.ics, line_mode: crlf}

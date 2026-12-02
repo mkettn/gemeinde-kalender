@@ -24,9 +24,9 @@ jobs:
       - name: Install byzantine-cal
         env:
           GH_TOKEN: ${{ github.token }}
-          BCAL_VERSION: v0.2.0
+          BCAL_VERSION: v0.3.0
         run: |
-          sudo apt-get update && sudo apt-get install -y libyaml-cpp0.8 libspdlog1.12 libdocopt0
+          sudo apt-get update && sudo apt-get install -y libyaml-cpp0.8 libspdlog1.12 libdocopt0 pandoc
           gh release download "$BCAL_VERSION" --repo mkettn/byzantine-cal --pattern '*-linux-amd64.tar.gz'
           sudo tar -C /usr/local -xzf byzantine-cal-*-linux-amd64.tar.gz
           byzantine-cal --version
@@ -34,7 +34,9 @@ jobs:
         run: |
           mkdir site && cp index.html site/
           byzantine-cal --year="$(date +%Y)" --old --lang=de_DE --output-dir=site/de project.yaml
+          sh site/de/pages.sh && rm site/de/pages.sh
           byzantine-cal --year="$(date +%Y)" --old --lang=en_US --output-dir=site/en project.yaml
+          sh site/en/pages.sh && rm site/en/pages.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="$ui.lang$">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$</title>
+<style>
+:root { --fg:#000; --bg:#fff; }
+@media (prefers-color-scheme: dark) { :root { --fg:#eee; --bg:#151515; } }
+body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); max-width: 44rem; margin: 0 auto; padding: 0 1rem 2rem; line-height: 1.5; }
+a { color: inherit; }
+.site { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; justify-content: center; padding: .6rem 0; border-bottom: 1px solid #888; margin-bottom: 1rem; }
+.site a { text-decoration: none; font-weight: bold; }
+.site a:hover { text-decoration: underline; }
+@media print { .noprint { display: none; } }
+</style>
+</head>
+<body>
+<nav class="site noprint">
+<a href="index.html">$ui.title$</a>
+<a href="entries.html">$ui.entries$</a>
+<a href="fasting.ics">$ui.download$</a>
+<a href="../$ui.other_dir$/$page$" lang="$ui.other_dir$">$ui.other_name$</a>
+</nav>
+<h1>$pagetitle$</h1>
+$body$
+<p class="noprint"><a href="entries.html">&larr; $ui.entries$</a></p>
+</body>
+</html>

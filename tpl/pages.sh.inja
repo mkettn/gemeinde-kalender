@@ -1,0 +1,11 @@
+#!/bin/sh
+# One page for each Markdown entry: pandoc removes the YAML header and renders the text.
+set -e
+%% for f in files
+%% if f.extension == ".md"
+%% set first = at(f.entries, 0)
+pandoc -f markdown -s --template=tpl/entry.pandoc.html --metadata-file={{ escape_sh("lang/" + ui.lang_file + ".yaml") }} \
+  -M pagetitle={{ escape_sh(first.name) }} -M page={{ escape_sh(f.stem + ".html") }} \
+  -o {{ escape_sh("site/" + ui.lang + "/" + f.stem + ".html") }} {{ escape_sh(f.path) }}
+%% endif
+%% endfor
