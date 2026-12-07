@@ -1,6 +1,6 @@
 # pandoc --defaults=pandoc/booklet.yaml booklet.md -o booklet.pdf
 from: markdown+fenced_divs+raw_tex
-pdf-engine: xelatex
+pdf-engine: pdflatex
 include-in-header: [pandoc/booklet.tex]
 variables:
   documentclass: scrartcl
