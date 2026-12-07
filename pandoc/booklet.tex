@@ -1,4 +1,4 @@
-% Preamble of the booklet: A5, one column, a serif face, months as headings.
+% Preamble of the booklet: A5, one column, a serif face, months and saints as headings.
 \usepackage{fontspec}
 \setmainfont{Linux Libertine O}
 \setsansfont{Linux Biolinum O}
@@ -8,6 +8,8 @@
 \usepackage{titlesec}
 \titleformat{\section}{\sffamily\Large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.6ex}\color{accent}\titlerule]
 \titlespacing*{\section}{0pt}{2.2ex plus 1ex minus .2ex}{1.2ex plus .2ex}
+\titleformat{\subsection}{\sffamily\large\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .5ex minus .2ex}{.6ex plus .2ex}
 \usepackage{needspace}
 \let\oldsection\section
 \renewcommand{\section}{\Needspace{6\baselineskip}\oldsection}
@@ -19,13 +21,11 @@
 \makeatletter
 \fancyhead[C]{\small\sffamily\color{gray}\@title\ \textperiodcentered\ \@date}
 \makeatother
-% The date and the weekday before the name of an entry, aligned in a column.
-\newcommand{\datelabel}[2]{\Needspace{3\baselineskip}\noindent\makebox[2.2em][r]{\textbf{\ignorespaces#1\unskip}}\ \makebox[1.6em][l]{\small\color{gray}\ignorespaces#2\unskip}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55ex plus 0.2ex}
 \usepackage{enumitem}
 \setlist{itemsep=0pt, topsep=0.3ex}
 \raggedbottom
-% The description of an entry: the leftbar environment (the filter puts it around the text).
-\usepackage{framed}
-\renewcommand{\FrameCommand}{{\color{accent!50}\vrule width 1.2pt}\hspace{8pt}}
+% The tables of the calendar summary: smaller, and a little tighter.
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.05}}

@@ -11,16 +11,53 @@ lang: {{ ui.lang }}
 ---
 
 %% for month in months
+%% if length(month.days) > 0
 # {{ escape_markdown(month.name) }}
 
+| {{ ui.date }} | {{ ui.feasts }} | {{ ui.fasting }} |
+|:---|:--------|:-----------|
+%% for day in month.days
+%% set feasts = ""
+%% set rule = ""
+%% set label = ""
+%% for e in day.entries
+%% if e.type != "fasting"
+%% if feasts != ""
+%% set feasts = feasts + "; "
+%% endif
+%% set feasts = feasts + escape_markdown(e.summary)
+%% endif
+%% if existsIn(e.data, "fasting")
+%% set rule = dump(e.data.fasting)
+%% if e.title != ""
+%% set label = e.title
+%% else
+%% set label = e.name
+%% endif
+%% endif
+%% endfor
+%% if rule != ""
+| {{ at(ui, at(["wd_1", "wd_2", "wd_3", "wd_4", "wd_5", "wd_6", "wd_7"], day.weekday - 1)) }} {{ day.day }}. | {{ feasts }} | {{ escape_markdown(at(ui, rule)) }} · {{ escape_markdown(label) }} |
+%% else
+| {{ at(ui, at(["wd_1", "wd_2", "wd_3", "wd_4", "wd_5", "wd_6", "wd_7"], day.weekday - 1)) }} {{ day.day }}. | {{ feasts }} | |
+%% endif
+%% endfor
+
+%% endif
+%% endfor
+\clearpage
+
+\begingroup\sffamily\Huge\color{accent}{{ escape_markdown(ui.booklet_saints) }}\par\endgroup
+
+%% for month in months
 %% for day in month.days
 %% for e in day.entries
-\datelabel{ {{ day.day }}. }{ {{ at(ui, at(["wd_1", "wd_2", "wd_3", "wd_4", "wd_5", "wd_6", "wd_7"], day.weekday - 1)) }} } **{{ escape_markdown(e.summary) }}**
-
 %% if e.description != ""
-::: description
+# {{ escape_markdown(e.name) }}
+
+*{{ day.day }}. {{ escape_markdown(month.name) }}{% if e.title != "" %} · {{ escape_markdown(e.title) }}{% endif %}*
+
 {{ e.description }}
-:::
 
 %% endif
 %% endfor

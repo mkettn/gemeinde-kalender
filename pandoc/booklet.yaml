@@ -2,7 +2,6 @@
 from: markdown+fenced_divs+raw_tex
 pdf-engine: xelatex
 include-in-header: [pandoc/booklet.tex]
-filters: [pandoc/booklet.lua]
 variables:
   documentclass: scrartcl
   classoption: [fontsize=10pt, DIV=12]
