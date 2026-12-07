@@ -1,17 +1,17 @@
 # Gemeinde-Kalender
 
-Fasting calendar of the parish for the current year (old calendar, German and English, switchable), generated with
+Fasting calendar of the parish for the current year (old and new calendar, German and English, switchable), generated with
 [byzantine-cal](https://github.com/mkettn/byzantine-cal) and published with GitHub Pages
 as one HTML page with a grid of all months, plus an iCalendar file.
 
-- `entries/de/` and `entries/en/`: the entries, one file per language in each folder, with the same name (the `lang` field in the header selects the language, not the folder), `lang/` the texts. byzantine-cal runs once per language, into `site/de` and `site/en`; an entry with a description gets its own page (`site/<lang>/<file name>.html`): byzantine-cal (`files` backend, `tpl/pages.sh.inja`) writes a script with one pandoc call per `.md` file, the workflow runs it. `index.html` forwards to the language of the browser
+- `entries/de/` and `entries/en/`: the entries, one file per language in each folder, with the same name (the `lang` field in the header selects the language, not the folder), `lang/` the texts. byzantine-cal runs once per calendar style and language, into `site/old/de`, `site/old/en`, `site/new/de` and `site/new/en`; an entry with a description gets its own page (`site/<style>/<lang>/<file name>.html`): byzantine-cal (`files` backend, `tpl/pages.sh.inja`) writes a script with one pandoc call per `.md` file, the workflow runs it. the root `index.html` lists the four and forwards to the old calendar in the language of the browser
 - `entries/<lang>/fasting.yaml` the fasting rules (later items win on a day)
 - `entries/<lang>/feasts.yaml`, `entries/<lang>/*.md` saints and events: they are listed in `entries.html`, and a day with one is a link in the calendar. Add yours there (see byzantine-cal `docs/entries.md`); `type: saint` or `type: event` puts them in the list
 - `project.yaml` the byzantine-cal project file, `tpl/` the templates (`nav.html.inja` is the navigation bar, included by the pages with `{% include "tpl/nav.html.inja" %}`: run byzantine-cal from the repository root, because inja looks the file up relative to the working directory), `lang/` the texts
-- `.github/workflows/pages.yml` installs the byzantine-cal release, runs it once and deploys `site/`
+- `.github/workflows/pages.yml` installs the byzantine-cal release, runs it for all four and deploys `site/`
 
 Locally, with a byzantine-cal release installed in `/usr/local`:
-`byzantine-cal --year=2026 --old --lang=de_DE --output-dir=site/de project.yaml` (and `--lang=en_US`, `site/en`).
+`byzantine-cal --year=2026 --old --lang=de_DE --output-dir=site/old/de project.yaml`, then `sh site/old/de/pages.sh`. The same with `--lang=en_US`, and without `--old` for the new calendar.
 For the new calendar leave out `--old`.
 
 Known limitation: the feast-day exceptions in the Apostles' Fast (24.06, 28.06) are also set in years

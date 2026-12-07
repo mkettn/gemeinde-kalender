@@ -2,11 +2,19 @@
 # One page for each Markdown entry: pandoc removes the YAML header and renders the text.
 set -e
 export LC_ALL=C.UTF-8   # pandoc reads the names on its command line as UTF-8
+dir=$(dirname "$0")     # the pages go next to this script, into the output directory
+%% set other_style = "old"
+%% set other_style_name = ui.style_old
+%% if offset_days == 13
+%% set other_style = "new"
+%% set other_style_name = ui.style_new
+%% endif
 %% for f in files
 %% if f.extension == ".md"
 %% set first = at(f.entries, 0)
 pandoc -f markdown -s --template=tpl/entry.pandoc.html --metadata-file={{ escape_sh("lang/" + ui.lang_file + ".yaml") }} \
   -M pagetitle={{ escape_sh(first.name) }} -M page={{ escape_sh(f.stem + ".html") }} \
-  -o {{ escape_sh("site/" + ui.lang + "/" + f.stem + ".html") }} {{ escape_sh(f.path) }}
+  -M style_other={{ escape_sh(other_style) }} -M style_other_name={{ escape_sh(other_style_name) }} \
+  -o "$dir"/{{ escape_sh(f.stem + ".html") }} {{ escape_sh(f.path) }}
 %% endif
 %% endfor
