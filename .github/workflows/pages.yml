@@ -27,6 +27,7 @@ jobs:
           BCAL_VERSION: v0.4.0
         run: |
           sudo apt-get update && sudo apt-get install -y libyaml-cpp0.8 libspdlog1.12 libdocopt0 pandoc
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-lang-german texlive-lang-english texlive-fonts-recommended lmodern fonts-linuxlibertine
           gh release download "$BCAL_VERSION" --repo mkettn/byzantine-cal --pattern '*-linux-amd64.tar.gz'
           sudo tar -C /usr/local -xzf byzantine-cal-*-linux-amd64.tar.gz
           byzantine-cal --version
@@ -42,6 +43,12 @@ jobs:
           sh site/new/de/pages.sh && rm site/new/de/pages.sh
           byzantine-cal --year="$year" --lang=en_US --output-dir=site/new/en project.yaml
           sh site/new/en/pages.sh && rm site/new/en/pages.sh
+      - name: Generate the booklets (PDF)
+        run: |
+          pandoc --defaults=tpl/booklet-defaults.yaml site/old/de/booklet.md -o site/old/de/booklet.pdf && rm site/old/de/booklet.md
+          pandoc --defaults=tpl/booklet-defaults.yaml site/old/en/booklet.md -o site/old/en/booklet.pdf && rm site/old/en/booklet.md
+          pandoc --defaults=tpl/booklet-defaults.yaml site/new/de/booklet.md -o site/new/de/booklet.pdf && rm site/new/de/booklet.md
+          pandoc --defaults=tpl/booklet-defaults.yaml site/new/en/booklet.md -o site/new/en/booklet.pdf && rm site/new/en/booklet.md
       - name: Generate the feeds (the last 7 days)
         run: |
           year="$(date +%Y)"

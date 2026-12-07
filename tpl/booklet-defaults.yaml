@@ -1,0 +1,10 @@
+# pandoc --defaults=tpl/booklet-defaults.yaml booklet.md -o booklet.pdf
+from: markdown+fenced_divs+raw_tex
+pdf-engine: xelatex
+include-in-header: [tpl/booklet.tex]
+filters: [tpl/booklet.lua]
+variables:
+  documentclass: scrartcl
+  classoption: [fontsize=10pt, DIV=12]
+  geometry: [a5paper, "margin=15mm", "top=16mm", "bottom=18mm"]
+  colorlinks: false

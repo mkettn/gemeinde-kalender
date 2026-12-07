@@ -1,0 +1,28 @@
+%% set style = ui.style_new
+%% if offset_days == 13
+%% set style = ui.style_old
+%% endif
+---
+title: "{{ ui.booklet_title }}"
+subtitle: "{{ style }}"
+date: "{{ year }}"
+author: "Gemeinde-Kalender"
+lang: {{ ui.lang }}
+---
+
+%% for month in months
+# {{ escape_markdown(month.name) }}
+
+%% for day in month.days
+%% for e in day.entries
+\datelabel{ {{ day.day }}. }{ {{ at(ui, at(["wd_1", "wd_2", "wd_3", "wd_4", "wd_5", "wd_6", "wd_7"], day.weekday - 1)) }} } **{{ escape_markdown(e.summary) }}**
+
+%% if e.description != ""
+::: description
+{{ e.description }}
+:::
+
+%% endif
+%% endfor
+%% endfor
+%% endfor
