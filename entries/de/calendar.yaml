@@ -1,0 +1,110 @@
+# Weitere Feste und Heilige. Daten im alten Kalender (julianisch), --old verschiebt sie.
+name: Beschneidung des Herrn
+type: event
+lang: de_DE
+days: ["01.01"]
+---
+name: Gregor der Theologe
+type: saint
+lang: de_DE
+days: ["25.01"]
+---
+name: Synaxis der drei Hierarchen
+type: saint
+lang: de_DE
+days: ["30.01"]
+---
+name: Darstellung des Herrn im Tempel
+type: event
+lang: de_DE
+days: ["02.02"]
+---
+name: Vierzig Märtyrer von Sebaste
+type: saint
+lang: de_DE
+days: ["09.03"]
+---
+name: Evangelist Johannes der Theologe
+type: saint
+lang: de_DE
+days: ["08.05"]
+---
+name: Geburt Johannes des Täufers
+type: event
+lang: de_DE
+days: ["24.06"]
+---
+name: Petrus und Paulus
+type: saint
+lang: de_DE
+days: ["29.06"]
+---
+name: Prophet Elija
+type: saint
+lang: de_DE
+days: ["20.07"]
+---
+name: Enthauptung Johannes des Täufers
+type: event
+lang: de_DE
+days: ["29.08"]
+---
+name: Geburt der Gottesgebärerin
+type: event
+lang: de_DE
+days: ["08.09"]
+---
+name: Synaxis der Erzengel
+type: event
+lang: de_DE
+days: ["08.11"]
+---
+name: Einführung der Gottesgebärerin in den Tempel
+type: event
+lang: de_DE
+days: ["21.11"]
+---
+name: Apostel Andreas der Erstberufene
+type: saint
+lang: de_DE
+days: ["30.11"]
+---
+name: Sonntag der Orthodoxie
+type: event
+lang: de_DE
+days: ["p-42"]
+---
+name: Lazarussamstag
+type: event
+lang: de_DE
+days: ["p-8"]
+---
+name: Karfreitag
+type: event
+lang: de_DE
+days: ["p-2"]
+---
+name: Karsamstag
+type: event
+lang: de_DE
+days: ["p-1"]
+---
+name: Thomassonntag
+type: event
+lang: de_DE
+days: ["p+7"]
+---
+name: Sonntag der Myronträgerinnen
+type: event
+lang: de_DE
+days: ["p+14"]
+---
+name: Mitte der Pentekoste
+type: event
+lang: de_DE
+days: ["p+24"]
+---
+name: Sonntag aller Heiligen
+type: event
+lang: de_DE
+days: ["p+56"]

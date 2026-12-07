@@ -1,0 +1,110 @@
+# More feasts and saints. Dates are in the old calendar (Julian), --old shifts them.
+name: Circumcision of the Lord
+type: event
+lang: en_US
+days: ["01.01"]
+---
+name: Gregory the Theologian
+type: saint
+lang: en_US
+days: ["25.01"]
+---
+name: Synaxis of the Three Hierarchs
+type: saint
+lang: en_US
+days: ["30.01"]
+---
+name: Presentation of the Lord
+type: event
+lang: en_US
+days: ["02.02"]
+---
+name: Forty Martyrs of Sebaste
+type: saint
+lang: en_US
+days: ["09.03"]
+---
+name: Evangelist John the Theologian
+type: saint
+lang: en_US
+days: ["08.05"]
+---
+name: Nativity of John the Baptist
+type: event
+lang: en_US
+days: ["24.06"]
+---
+name: Sts Peter and Paul
+type: saint
+lang: en_US
+days: ["29.06"]
+---
+name: Prophet Elijah
+type: saint
+lang: en_US
+days: ["20.07"]
+---
+name: Beheading of John the Baptist
+type: event
+lang: en_US
+days: ["29.08"]
+---
+name: Nativity of the Theotokos
+type: event
+lang: en_US
+days: ["08.09"]
+---
+name: Synaxis of the Archangels
+type: event
+lang: en_US
+days: ["08.11"]
+---
+name: Entry of the Theotokos into the Temple
+type: event
+lang: en_US
+days: ["21.11"]
+---
+name: Apostle Andrew the First-Called
+type: saint
+lang: en_US
+days: ["30.11"]
+---
+name: Sunday of Orthodoxy
+type: event
+lang: en_US
+days: ["p-42"]
+---
+name: Lazarus Saturday
+type: event
+lang: en_US
+days: ["p-8"]
+---
+name: Great and Holy Friday
+type: event
+lang: en_US
+days: ["p-2"]
+---
+name: Great and Holy Saturday
+type: event
+lang: en_US
+days: ["p-1"]
+---
+name: Thomas Sunday
+type: event
+lang: en_US
+days: ["p+7"]
+---
+name: Sunday of the Myrrh-bearing Women
+type: event
+lang: en_US
+days: ["p+14"]
+---
+name: Mid-Pentecost
+type: event
+lang: en_US
+days: ["p+24"]
+---
+name: Sunday of All Saints
+type: event
+lang: en_US
+days: ["p+56"]
