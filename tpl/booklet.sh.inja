@@ -1,0 +1,14 @@
+#!/bin/sh
+# The booklet: the calendar summary (booklet.md) and the text of every Markdown entry, one PDF.
+set -e
+export LC_ALL=C.UTF-8
+dir=$(dirname "$0")
+python3 scripts/saints.py {{ escape_sh(ui.booklet_saints) }} \
+%% for f in files
+%% if f.extension == ".md"
+  {{ escape_sh(f.path) }} \
+%% endif
+%% endfor
+  > "$dir"/saints.md
+pandoc --defaults=pandoc/booklet.yaml "$dir"/booklet.md "$dir"/saints.md -o "$dir"/booklet.pdf
+rm "$dir"/booklet.md "$dir"/saints.md "$0"

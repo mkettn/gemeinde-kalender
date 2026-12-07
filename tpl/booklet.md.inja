@@ -10,9 +10,11 @@ author: "Gemeinde-Kalender"
 lang: {{ ui.lang }}
 ---
 
+# {{ ui.booklet_calendar }}
+
 %% for month in months
 %% if length(month.days) > 0
-# {{ escape_markdown(month.name) }}
+## {{ escape_markdown(month.name) }}
 
 | {{ ui.date }} | {{ ui.feasts }} | {{ ui.fasting }} |
 |:---|:--------|:-----------|
@@ -44,22 +46,4 @@ lang: {{ ui.lang }}
 %% endfor
 
 %% endif
-%% endfor
-\clearpage
-
-\begingroup\sffamily\Huge\color{accent}{{ escape_markdown(ui.booklet_saints) }}\par\endgroup
-
-%% for month in months
-%% for day in month.days
-%% for e in day.entries
-%% if e.description != ""
-# {{ escape_markdown(e.name) }}
-
-*{{ day.day }}. {{ escape_markdown(month.name) }}{% if e.title != "" %} · {{ escape_markdown(e.title) }}{% endif %}*
-
-{{ e.description }}
-
-%% endif
-%% endfor
-%% endfor
 %% endfor

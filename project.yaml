@@ -9,4 +9,5 @@ outputs:
   - {backend: calendar, template: entries.html.inja, file: entries.html, filter: {type: [saint, event]}}
   - {backend: files, template: pages.sh.inja, file: pages.sh, filter: {type: [saint, event]}}
   - {backend: calendar, template: booklet.md.inja, file: booklet.md}
+  - {backend: files, template: booklet.sh.inja, file: booklet.sh, filter: {type: [saint, event]}}
   - {backend: calendar, template: fasting.ics.inja, file: fasting.ics, line_mode: crlf}

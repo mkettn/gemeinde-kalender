@@ -7,9 +7,11 @@
 \usepackage{xcolor}
 \definecolor{accent}{HTML}{7A1F2B}
 \usepackage{titlesec}
+\titleformat{\chapter}{\sffamily\huge\color{accent}}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{2ex}
 \titleformat{\section}{\sffamily\Large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.6ex}\color{accent}\titlerule]
 \titlespacing*{\section}{0pt}{2.2ex plus 1ex minus .2ex}{1.2ex plus .2ex}
-\titleformat{\subsection}{\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{1.6ex plus .5ex minus .2ex}{.6ex plus .2ex}
 \usepackage{needspace}
 \let\oldsection\section
