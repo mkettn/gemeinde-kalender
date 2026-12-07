@@ -1,6 +1,7 @@
 #!/bin/sh
 # One page for each Markdown entry: pandoc removes the YAML header and renders the text.
 set -e
+export LC_ALL=C.UTF-8   # pandoc reads the names on its command line as UTF-8
 %% for f in files
 %% if f.extension == ".md"
 %% set first = at(f.entries, 0)
