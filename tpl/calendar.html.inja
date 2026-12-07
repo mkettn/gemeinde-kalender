@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ escape_html(ui.title) }} {{ year }}</title>
+<link rel="alternate" type="application/atom+xml" href="feed.atom" title="{{ escape_html(ui.feed_title) }}">
 <style>
 :root { --none:#fff; --no_meat:#ffa500; --no_dairy:#add8e6; --no_fish:#da70d6; --no_oil:#f00; --fg:#000; --bg:#fff; }
 @media (prefers-color-scheme: dark) {
@@ -39,7 +40,7 @@ td.empty { background: #8883; }
 </head>
 <body>
 {% set page = "index.html" %}
-{% include "tpl/nav.html.inja" %}
+{% include "nav.html.inja" %}
 <header>
 <h1>{{ escape_html(ui.title) }} {{ year }}</h1>
 <p>{% if offset_days == 13 %}{{ escape_html(ui.style_old) }}{% else %}{{ escape_html(ui.style_new) }}{% endif %} &middot; {{ escape_html(ui.pascha) }}: {{ pascha }}</p>

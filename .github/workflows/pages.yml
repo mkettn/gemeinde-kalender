@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 0 1 1 *'  # every 1 January: new years
+    - cron: '0 3 * * *'  # every day: the new year, and the feed of the last 7 days
   workflow_dispatch:
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
       - name: Install byzantine-cal
         env:
           GH_TOKEN: ${{ github.token }}
-          BCAL_VERSION: v0.3.0
+          BCAL_VERSION: v0.4.0
         run: |
           sudo apt-get update && sudo apt-get install -y libyaml-cpp0.8 libspdlog1.12 libdocopt0 pandoc
           gh release download "$BCAL_VERSION" --repo mkettn/byzantine-cal --pattern '*-linux-amd64.tar.gz'
@@ -42,6 +42,15 @@ jobs:
           sh site/new/de/pages.sh && rm site/new/de/pages.sh
           byzantine-cal --year="$year" --lang=en_US --output-dir=site/new/en project.yaml
           sh site/new/en/pages.sh && rm site/new/en/pages.sh
+      - name: Generate the feeds (the last 7 days)
+        run: |
+          year="$(date +%Y)"
+          start="$(date -d '-6 days' +%d.%m)"; [ "$(date -d '-6 days' +%Y)" = "$year" ] || start=01.01
+          range="$start..$(date +%d.%m)"
+          byzantine-cal --year="$year" --old --lang=de_DE --range="$range" --output-dir=site/old/de feed.yaml
+          byzantine-cal --year="$year" --old --lang=en_US --range="$range" --output-dir=site/old/en feed.yaml
+          byzantine-cal --year="$year" --lang=de_DE --range="$range" --output-dir=site/new/de feed.yaml
+          byzantine-cal --year="$year" --lang=en_US --range="$range" --output-dir=site/new/en feed.yaml
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
