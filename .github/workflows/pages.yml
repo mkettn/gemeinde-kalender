@@ -3,8 +3,6 @@ name: Build and deploy GitHub Pages
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '0 3 * * *'  # every day: the new year, and the feed of the last 7 days
   workflow_dispatch:
 
 permissions:

@@ -8,7 +8,7 @@ as one HTML page with a grid of all months, plus an iCalendar file.
 - `entries/<lang>/fasting.yaml` the fasting rules (later items win on a day)
 - `entries/<lang>/feasts.yaml`, `entries/<lang>/*.md` saints and events: they are listed in `entries.html`, and a day with one is a link in the calendar. Add yours there (see byzantine-cal `docs/entries.md`); `type: saint` or `type: event` puts them in the list
 - `project.yaml` the byzantine-cal project file, `tpl/` the templates (`nav.html.inja` is the navigation bar, included by the pages with `{% include "nav.html.inja" %}`), `lang/` the texts
-- `feed.yaml` and `tpl/feed.atom.inja`: the Atom feed `site/<style>/<lang>/feed.atom` with the saints and feasts of the last 7 days, one item per day. It is its own project file because `--range` limits a whole run. The workflow runs every day (cron) to move the window
+- `feed.yaml` and `tpl/feed.atom.inja`: the Atom feed `site/<style>/<lang>/feed.atom` with the saints and feasts of the last 7 days, one item per day. It is its own project file because `--range` limits a whole run. The window is the last 7 days up to the day of the build, so it only moves when the site is built (after a commit to `main`, or with "Run workflow" on the Actions page); there is no daily or yearly build, so run it manually in January for the new year
 - `.github/workflows/pages.yml` installs the byzantine-cal release, runs it for all four and deploys `site/`
 
 Locally, with a byzantine-cal release installed in `/usr/local`:
