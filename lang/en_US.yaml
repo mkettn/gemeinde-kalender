@@ -28,3 +28,5 @@ ui:
   entries: Entries
   other_dir: de
   other_name: Deutsch
+  feed: Feed
+  feed_title: "Gemeinde-Kalender: saints and feasts of the last 7 days"

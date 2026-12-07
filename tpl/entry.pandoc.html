@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$pagetitle$</title>
+<link rel="alternate" type="application/atom+xml" href="feed.atom" title="$ui.feed_title$">
 <style>
 :root { --fg:#000; --bg:#fff; }
 @media (prefers-color-scheme: dark) { :root { --fg:#eee; --bg:#151515; } }
@@ -20,6 +21,7 @@ a { color: inherit; }
 <a href="index.html">$ui.title$</a>
 <a href="entries.html">$ui.entries$</a>
 <a href="fasting.ics">$ui.download$</a>
+<a href="feed.atom">$ui.feed$</a>
 <a href="../../$style_other$/$ui.lang$/$page$">$style_other_name$</a>
 <a href="../$ui.other_dir$/$page$" lang="$ui.other_dir$">$ui.other_name$</a>
 </nav>

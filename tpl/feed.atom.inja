@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+%% set base = "https://mkettn.github.io/gemeinde-kalender/"
+%% set style = "new"
+%% if offset_days == 13
+%% set style = "old"
+%% endif
+%% set dir = base + style + "/" + ui.lang + "/"
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ ui.lang }}">
+<id>{{ dir }}feed.atom</id>
+<title>{{ escape_html(ui.feed_title) }}</title>
+<link rel="self" type="application/atom+xml" href="{{ dir }}feed.atom"/>
+<link rel="alternate" type="text/html" href="{{ dir }}entries.html"/>
+<updated>{% if length(days) > 0 %}{{ at(days, length(days) - 1).date }}{% else %}{{ year }}-01-01{% endif %}T00:00:00Z</updated>
+<author><name>Gemeinde-Kalender</name></author>
+%% for month in months
+%% for day in month.days
+<entry>
+<id>{{ dir }}entries.html#{{ day.date }}</id>
+<title>{{ day.day }}. {{ escape_html(month.name) }}: {% for e in day.entries %}{{ escape_html(e.summary) }}{% if not loop.is_last %}; {% endif %}{% endfor %}</title>
+<link rel="alternate" type="text/html" href="{{ dir }}entries.html#{{ day.date }}"/>
+<updated>{{ day.date }}T00:00:00Z</updated>
+<content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><ul>
+%% for e in day.entries
+%% if e.description != "" and e.file.extension == ".md"
+<li><a href="{{ dir }}{{ e.file.stem }}.html">{{ escape_html(e.summary) }}</a></li>
+%% else
+<li>{{ escape_html(e.summary) }}</li>
+%% endif
+%% endfor
+</ul></div></content>
+</entry>
+%% endfor
+%% endfor
+</feed>

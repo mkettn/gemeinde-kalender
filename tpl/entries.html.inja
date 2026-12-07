@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ escape_html(ui.entries) }} {{ year }}</title>
+<link rel="alternate" type="application/atom+xml" href="feed.atom" title="{{ escape_html(ui.feed_title) }}">
 <style>
 :root { --fg:#000; --bg:#fff; --hl:#ffef9a; }
 @media (prefers-color-scheme: dark) { :root { --fg:#eee; --bg:#151515; --hl:#6b5d00; } }
@@ -22,7 +23,7 @@ li:target { background: var(--hl); }
 </head>
 <body>
 {% set page = "entries.html" %}
-{% include "tpl/nav.html.inja" %}
+{% include "nav.html.inja" %}
 <header>
 <h1>{{ escape_html(ui.entries) }} {{ year }}</h1>
 <p>{% if offset_days == 13 %}{{ escape_html(ui.style_old) }}{% else %}{{ escape_html(ui.style_new) }}{% endif %}</p>

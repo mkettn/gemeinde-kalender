@@ -1,0 +1,7 @@
+# The Atom feed of the last seven days. --range limits a whole run, so it is its own project file:
+# byzantine-cal --year=<year> [--old] --lang=de_DE --range=<from>..<today> --output-dir=site/<style>/de feed.yaml
+template_dir: [tpl, /usr/local/lib/byzantine-cal/tpl]
+lang_dir: [lang, /usr/local/lib/byzantine-cal/lang]
+entries: [entries/de, entries/en]
+outputs:
+  - {backend: events, template: feed.atom.inja, file: feed.atom, filter: {type: [saint, event]}}
