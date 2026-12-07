@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gemeinde-Kalender</title>
-<script>location.replace((navigator.language || "de").slice(0, 2) === "en" ? "en/" : "de/");</script>
-<meta http-equiv="refresh" content="0; url=de/">
+<script>location.replace((navigator.language || "de").slice(0, 2) === "en" ? "old/en/" : "old/de/");</script>
+<meta http-equiv="refresh" content="0; url=old/de/">
 </head>
 <body>
-<p><a href="de/">Deutsch</a> &middot; <a href="en/">English</a></p>
+<table>
+<tr><th></th><th>Deutsch</th><th>English</th></tr>
+<tr><td>Alter Stil / Old calendar</td><td><a href="old/de/">HTML</a> &middot; <a href="old/de/fasting.ics">iCal</a></td><td><a href="old/en/">HTML</a> &middot; <a href="old/en/fasting.ics">iCal</a></td></tr>
+<tr><td>Neuer Stil / New calendar</td><td><a href="new/de/">HTML</a> &middot; <a href="new/de/fasting.ics">iCal</a></td><td><a href="new/en/">HTML</a> &middot; <a href="new/en/fasting.ics">iCal</a></td></tr>
+</table>
 </body>
 </html>

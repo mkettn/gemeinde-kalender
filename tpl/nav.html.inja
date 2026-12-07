@@ -1,3 +1,9 @@
+%% set other_style = "old"
+%% set other_style_name = ui.style_old
+%% if offset_days == 13
+%% set other_style = "new"
+%% set other_style_name = ui.style_new
+%% endif
 <style>
 .site { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; justify-content: center; padding: .6rem 0; border-bottom: 1px solid #888; margin-bottom: 1rem; }
 .site a { text-decoration: none; font-weight: bold; }
@@ -8,5 +14,6 @@
 <a href="index.html">{{ escape_html(ui.title) }}</a>
 <a href="entries.html">{{ escape_html(ui.entries) }}</a>
 <a href="fasting.ics">{{ escape_html(ui.download) }}</a>
+<a href="../../{{ other_style }}/{{ ui.lang }}/{{ page }}">{{ escape_html(other_style_name) }}</a>
 <a href="../{{ ui.other_dir }}/{{ page }}" lang="{{ ui.other_dir }}">{{ escape_html(ui.other_name) }}</a>
 </nav>
