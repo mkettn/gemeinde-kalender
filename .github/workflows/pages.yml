@@ -26,7 +26,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BCAL_VERSION: v0.4.0
         run: |
-          sudo apt-get update && sudo apt-get install -y libyaml-cpp0.8 libspdlog1.12 libdocopt0 pandoc
+          sudo apt-get update && sudo apt-get install -y libyaml-cpp0.8 libspdlog1.12 libdocopt0 pandoc python3-yaml
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-lang-german texlive-lang-english texlive-fonts-recommended lmodern
           gh release download "$BCAL_VERSION" --repo mkettn/byzantine-cal --pattern '*-linux-amd64.tar.gz'
           sudo tar -C /usr/local -xzf byzantine-cal-*-linux-amd64.tar.gz
           byzantine-cal --version
@@ -36,12 +37,16 @@ jobs:
           year="$(date +%Y)"
           byzantine-cal --year="$year" --old --lang=de_DE --output-dir=site/old/de project.yaml
           sh site/old/de/pages.sh && rm site/old/de/pages.sh
+          sh site/old/de/booklet.sh
           byzantine-cal --year="$year" --old --lang=en_US --output-dir=site/old/en project.yaml
           sh site/old/en/pages.sh && rm site/old/en/pages.sh
+          sh site/old/en/booklet.sh
           byzantine-cal --year="$year" --lang=de_DE --output-dir=site/new/de project.yaml
           sh site/new/de/pages.sh && rm site/new/de/pages.sh
+          sh site/new/de/booklet.sh
           byzantine-cal --year="$year" --lang=en_US --output-dir=site/new/en project.yaml
           sh site/new/en/pages.sh && rm site/new/en/pages.sh
+          sh site/new/en/booklet.sh
       - name: Generate the feeds (the last 7 days)
         run: |
           year="$(date +%Y)"
