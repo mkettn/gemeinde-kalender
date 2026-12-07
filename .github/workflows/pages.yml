@@ -30,17 +30,18 @@ jobs:
           gh release download "$BCAL_VERSION" --repo mkettn/byzantine-cal --pattern '*-linux-amd64.tar.gz'
           sudo tar -C /usr/local -xzf byzantine-cal-*-linux-amd64.tar.gz
           byzantine-cal --version
-      - name: Generate the calendars (one run per calendar style and language)
+      - name: Generate the calendars (old and new style, German and English)
         run: |
           mkdir site && cp index.html site/
-          for style in old new; do
-            flag=""; [ "$style" = old ] && flag="--old"
-            for language in de:de_DE en:en_US; do
-              dir="site/$style/${language%%:*}"
-              byzantine-cal --year="$(date +%Y)" $flag --lang="${language#*:}" --output-dir="$dir" project.yaml
-              sh "$dir/pages.sh" && rm "$dir/pages.sh"
-            done
-          done
+          year="$(date +%Y)"
+          byzantine-cal --year="$year" --old --lang=de_DE --output-dir=site/old/de project.yaml
+          sh site/old/de/pages.sh && rm site/old/de/pages.sh
+          byzantine-cal --year="$year" --old --lang=en_US --output-dir=site/old/en project.yaml
+          sh site/old/en/pages.sh && rm site/old/en/pages.sh
+          byzantine-cal --year="$year" --lang=de_DE --output-dir=site/new/de project.yaml
+          sh site/new/de/pages.sh && rm site/new/de/pages.sh
+          byzantine-cal --year="$year" --lang=en_US --output-dir=site/new/en project.yaml
+          sh site/new/en/pages.sh && rm site/new/en/pages.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
