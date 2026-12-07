@@ -45,10 +45,10 @@ jobs:
           sh site/new/en/pages.sh && rm site/new/en/pages.sh
       - name: Generate the booklets (PDF)
         run: |
-          pandoc --defaults=tpl/booklet-defaults.yaml site/old/de/booklet.md -o site/old/de/booklet.pdf && rm site/old/de/booklet.md
-          pandoc --defaults=tpl/booklet-defaults.yaml site/old/en/booklet.md -o site/old/en/booklet.pdf && rm site/old/en/booklet.md
-          pandoc --defaults=tpl/booklet-defaults.yaml site/new/de/booklet.md -o site/new/de/booklet.pdf && rm site/new/de/booklet.md
-          pandoc --defaults=tpl/booklet-defaults.yaml site/new/en/booklet.md -o site/new/en/booklet.pdf && rm site/new/en/booklet.md
+          pandoc --defaults=pandoc/booklet.yaml site/old/de/booklet.md -o site/old/de/booklet.pdf && rm site/old/de/booklet.md
+          pandoc --defaults=pandoc/booklet.yaml site/old/en/booklet.md -o site/old/en/booklet.pdf && rm site/old/en/booklet.md
+          pandoc --defaults=pandoc/booklet.yaml site/new/de/booklet.md -o site/new/de/booklet.pdf && rm site/new/de/booklet.md
+          pandoc --defaults=pandoc/booklet.yaml site/new/en/booklet.md -o site/new/en/booklet.pdf && rm site/new/en/booklet.md
       - name: Generate the feeds (the last 7 days)
         run: |
           year="$(date +%Y)"
