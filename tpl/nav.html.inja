@@ -15,6 +15,7 @@
 <a href="entries.html">{{ escape_html(ui.entries) }}</a>
 <a href="fasting.ics">{{ escape_html(ui.download) }}</a>
 <a href="feed.atom">{{ escape_html(ui.feed) }}</a>
+<a href="booklet.pdf">{{ escape_html(ui.booklet) }}</a>
 <a href="../../{{ other_style }}/{{ ui.lang }}/{{ page }}">{{ escape_html(other_style_name) }}</a>
 <a href="../{{ ui.other_dir }}/{{ page }}" lang="{{ ui.other_dir }}">{{ escape_html(ui.other_name) }}</a>
 </nav>

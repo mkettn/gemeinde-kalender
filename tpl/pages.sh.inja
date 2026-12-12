@@ -12,7 +12,7 @@ dir=$(dirname "$0")     # the pages go next to this script, into the output dire
 %% for f in files
 %% if f.extension == ".md"
 %% set first = at(f.entries, 0)
-pandoc -f markdown -s --template=tpl/entry.pandoc.html --metadata-file={{ escape_sh("lang/" + ui.lang_file + ".yaml") }} \
+pandoc -f markdown -s --template=pandoc/entry.html --metadata-file={{ escape_sh("lang/" + ui.lang_file + ".yaml") }} \
   -M pagetitle={{ escape_sh(first.name) }} -M page={{ escape_sh(f.stem + ".html") }} \
   -M style_other={{ escape_sh(other_style) }} -M style_other_name={{ escape_sh(other_style_name) }} \
   -o "$dir"/{{ escape_sh(f.stem + ".html") }} {{ escape_sh(f.path) }}
