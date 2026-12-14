@@ -9,6 +9,9 @@ outputs:
   - {backend: calendar, template: entries.html.inja, file: entries.html, filter: {type: [saint, event]}}
   - {backend: files, template: pages.sh.inja, file: pages.sh, filter: {type: [saint, event]}, postprocess: 'sh {file} && rm {file}'}
   - {backend: calendar, template: booklet.md.inja, file: booklet.md}
+  # The fasting overview of the booklet, six months in each image (the images are removed with the booklet).
+  - {backend: calendar, template: fasting-1.svg.inja, file: fasting-1.svg}
+  - {backend: calendar, template: fasting-2.svg.inja, file: fasting-2.svg}
   # The booklet: booklet.md is the calendar summary, saints.md the text of every entry file, by date. The
   # saints are one heading level down (--shift-heading-level-by), then pandoc makes the PDF of both.
   - backend: files
@@ -19,6 +22,6 @@ outputs:
     postprocess: >-
       d=$(dirname {file}) &&
       pandoc -f markdown -t markdown --shift-heading-level-by=1 {file} |
-      pandoc --defaults=pandoc/booklet.yaml "$d"/booklet.md - -o "$d"/booklet.pdf &&
-      rm {file} "$d"/booklet.md
+      pandoc --defaults=pandoc/booklet.yaml --resource-path="$d" "$d"/booklet.md - -o "$d"/booklet.pdf &&
+      rm {file} "$d"/booklet.md "$d"/fasting-1.svg "$d"/fasting-2.svg
   - {backend: calendar, template: fasting.ics.inja, file: fasting.ics, line_mode: crlf}
