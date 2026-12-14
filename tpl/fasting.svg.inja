@@ -1,7 +1,8 @@
 %% set fills = {"none": "#fff", "no_meat": "#ffa500", "no_dairy": "#add8e6", "no_fish": "#da70d6", "no_oil": "#f00"}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 168" width="118mm" height="168mm" font-family="sans-serif">
 %% for month in months
-%% if month.number >= first and month.number < first + 6
-%% set i = month.number - first
+%% if length(month.days) > 0
+%% set i = (month.number - 1) % 6
 %% set x = (i % 2) * 59
 %% set y = ((i - i % 2) / 2) * 50
 <g transform="translate({{ x }} {{ y }})">
@@ -31,3 +32,4 @@
 <rect x="{{ lx }}" y="{{ ly }}" width="4" height="4" fill="{{ at(fills, k) }}" stroke="#888" stroke-width="0.2"/>
 <text x="{{ lx + 5.5 }}" y="{{ ly + 3 }}" font-size="2.8">{{ escape_html(at(ui, k)) }}</text>
 %% endfor
+</svg>

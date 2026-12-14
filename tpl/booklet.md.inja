@@ -14,9 +14,9 @@ lang: {{ ui.lang }}
 
 ## {{ ui.fasting_overview }}
 
-![](fasting-1.svg){width=84%}
+![](half-1/fasting.svg){width=84%}
 
-![](fasting-2.svg){width=84%}
+![](half-2/fasting.svg){width=84%}
 
 %% for month in months
 %% if length(month.days) > 0
