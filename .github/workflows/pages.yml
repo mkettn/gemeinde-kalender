@@ -31,31 +31,8 @@ jobs:
           gh release download "$BCAL_VERSION" --repo mkettn/byzantine-cal --pattern '*-linux-amd64.tar.gz'
           sudo tar -C /usr/local -xzf byzantine-cal-*-linux-amd64.tar.gz
           byzantine-cal --version
-      - name: Generate the calendars (old and new style, German and English)
-        run: |
-          mkdir site && cp index.html site/
-          year="$(date +%Y)"
-          byzantine-cal --year="$year" --old --lang=de_DE --range=01.01..30.06 --output-dir=site/old/de/half-1 fasting.yaml
-          byzantine-cal --year="$year" --old --lang=de_DE --range=01.07..31.12 --output-dir=site/old/de/half-2 fasting.yaml
-          byzantine-cal --allow-run --year="$year" --old --lang=de_DE --output-dir=site/old/de project.yaml
-          byzantine-cal --year="$year" --old --lang=en_US --range=01.01..30.06 --output-dir=site/old/en/half-1 fasting.yaml
-          byzantine-cal --year="$year" --old --lang=en_US --range=01.07..31.12 --output-dir=site/old/en/half-2 fasting.yaml
-          byzantine-cal --allow-run --year="$year" --old --lang=en_US --output-dir=site/old/en project.yaml
-          byzantine-cal --year="$year" --lang=de_DE --range=01.01..30.06 --output-dir=site/new/de/half-1 fasting.yaml
-          byzantine-cal --year="$year" --lang=de_DE --range=01.07..31.12 --output-dir=site/new/de/half-2 fasting.yaml
-          byzantine-cal --allow-run --year="$year" --lang=de_DE --output-dir=site/new/de project.yaml
-          byzantine-cal --year="$year" --lang=en_US --range=01.01..30.06 --output-dir=site/new/en/half-1 fasting.yaml
-          byzantine-cal --year="$year" --lang=en_US --range=01.07..31.12 --output-dir=site/new/en/half-2 fasting.yaml
-          byzantine-cal --allow-run --year="$year" --lang=en_US --output-dir=site/new/en project.yaml
-      - name: Generate the feeds (the last 7 days)
-        run: |
-          year="$(date +%Y)"
-          start="$(date -d '-6 days' +%d.%m)"; [ "$(date -d '-6 days' +%Y)" = "$year" ] || start=01.01
-          range="$start..$(date +%d.%m)"
-          byzantine-cal --year="$year" --old --lang=de_DE --range="$range" --output-dir=site/old/de feed.yaml
-          byzantine-cal --year="$year" --old --lang=en_US --range="$range" --output-dir=site/old/en feed.yaml
-          byzantine-cal --year="$year" --lang=de_DE --range="$range" --output-dir=site/new/de feed.yaml
-          byzantine-cal --year="$year" --lang=en_US --range="$range" --output-dir=site/new/en feed.yaml
+      - name: Build the site
+        run: ./build.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
