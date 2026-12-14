@@ -12,6 +12,12 @@ lang: {{ ui.lang }}
 
 # {{ ui.booklet_calendar }}
 
+## {{ ui.fasting_overview }}
+
+![](half-1/fasting.svg){width=84%}
+
+![](half-2/fasting.svg){width=84%}
+
 %% for month in months
 %% if length(month.days) > 0
 ## {{ escape_markdown(month.name) }}

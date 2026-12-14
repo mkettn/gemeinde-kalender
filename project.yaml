@@ -19,6 +19,6 @@ outputs:
     postprocess: >-
       d=$(dirname {file}) &&
       pandoc -f markdown -t markdown --shift-heading-level-by=1 {file} |
-      pandoc --defaults=pandoc/booklet.yaml "$d"/booklet.md - -o "$d"/booklet.pdf &&
-      rm {file} "$d"/booklet.md
+      pandoc --defaults=pandoc/booklet.yaml --resource-path="$d" "$d"/booklet.md - -o "$d"/booklet.pdf &&
+      rm -r {file} "$d"/booklet.md "$d"/half-1 "$d"/half-2
   - {backend: calendar, template: fasting.ics.inja, file: fasting.ics, line_mode: crlf}

@@ -1,0 +1,8 @@
+# The fasting overview of the booklet, six months at a time: --range limits a whole run, so it is its own project file:
+# byzantine-cal --year=<year> [--old] --lang=de_DE --range=01.01..30.06 --output-dir=site/<style>/de/half-1 fasting.yaml (and 01.07..31.12 into half-2)
+template_dir: [tpl, /usr/local/lib/byzantine-cal/tpl]
+lang_dir: [lang, /usr/local/lib/byzantine-cal/lang]
+language: de_DE
+entries: [entries/de, entries/en]
+outputs:
+  - {backend: calendar, template: fasting.svg.inja, file: fasting.svg}
