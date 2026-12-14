@@ -1,4 +1,4 @@
-# pandoc --defaults=pandoc/booklet.yaml booklet.md saints.md -o booklet.pdf
+# pandoc --defaults=pandoc/booklet.yaml booklet.md saints-shifted.md -o booklet.pdf (see project.yaml)
 from: markdown+fenced_divs+raw_tex
 pdf-engine: pdflatex
 top-level-division: chapter

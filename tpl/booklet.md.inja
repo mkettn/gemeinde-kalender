@@ -27,7 +27,7 @@ lang: {{ ui.lang }}
 %% if feasts != ""
 %% set feasts = feasts + "; "
 %% endif
-%% set feasts = feasts + escape_markdown(e.summary)
+%% set feasts = feasts + escape_markdown(e.name)
 %% endif
 %% if existsIn(e.data, "fasting")
 %% set rule = dump(e.data.fasting)
@@ -47,3 +47,5 @@ lang: {{ ui.lang }}
 
 %% endif
 %% endfor
+
+# {{ escape_markdown(ui.booklet_saints) }}

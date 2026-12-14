@@ -1,4 +1,4 @@
-# Run once per calendar style (--old or not) and language: byzantine-cal --year=<year> [--old] --lang=de_DE --output-dir=site/<style>/de project.yaml
+# Run once per calendar style (--old or not) and language: byzantine-cal --allow-run --year=<year> [--old] --lang=de_DE --output-dir=site/<style>/de project.yaml
 # Our templates and texts come first, the ones of the release (installed in /usr/local) after them.
 template_dir: [tpl, /usr/local/lib/byzantine-cal/tpl]
 lang_dir: [lang, /usr/local/lib/byzantine-cal/lang]
@@ -7,7 +7,18 @@ entries: [entries/de, entries/en]
 outputs:
   - {backend: calendar, template: calendar.html.inja, file: index.html}
   - {backend: calendar, template: entries.html.inja, file: entries.html, filter: {type: [saint, event]}}
-  - {backend: files, template: pages.sh.inja, file: pages.sh, filter: {type: [saint, event]}}
+  - {backend: files, template: pages.sh.inja, file: pages.sh, filter: {type: [saint, event]}, postprocess: 'sh {file} && rm {file}'}
   - {backend: calendar, template: booklet.md.inja, file: booklet.md}
-  - {backend: files, template: booklet.sh.inja, file: booklet.sh, filter: {type: [saint, event]}}
+  # The booklet: booklet.md is the calendar summary, saints.md the text of every entry file, by date. The
+  # saints are one heading level down (--shift-heading-level-by), then pandoc makes the PDF of both.
+  - backend: files
+    template: saints.md.inja
+    file: saints.md
+    sort: date
+    filter: {type: [saint, event]}
+    postprocess: >-
+      d=$(dirname {file}) &&
+      pandoc -f markdown -t markdown --shift-heading-level-by=1 {file} |
+      pandoc --defaults=pandoc/booklet.yaml "$d"/booklet.md - -o "$d"/booklet.pdf &&
+      rm {file} "$d"/booklet.md
   - {backend: calendar, template: fasting.ics.inja, file: fasting.ics, line_mode: crlf}
