@@ -1,3 +1,4 @@
+%% set fills = {"none": "#fff", "no_meat": "#ffa500", "no_dairy": "#add8e6", "no_fish": "#da70d6", "no_oil": "#f00"}
 %% for month in months
 %% if month.number >= first and month.number < first + 6
 %% set i = month.number - first
@@ -5,28 +6,16 @@
 %% set y = ((i - i % 2) / 2) * 50
 <g transform="translate({{ x }} {{ y }})">
 <text x="28" y="4.5" text-anchor="middle" font-size="4.2" font-weight="bold">{{ escape_html(month.name) }}</text>
-%% for k in range(7)
-<text x="{{ k * 8 + 4 }}" y="10" text-anchor="middle" font-size="2.8" fill="#555">{{ at(ui, at(["wd_1", "wd_2", "wd_3", "wd_4", "wd_5", "wd_6", "wd_7"], k)) }}</text>
+%% for k in ["wd_1", "wd_2", "wd_3", "wd_4", "wd_5", "wd_6", "wd_7"]
+<text x="{{ loop.index * 8 + 4 }}" y="10" text-anchor="middle" font-size="2.8" fill="#555">{{ at(ui, k) }}</text>
 %% endfor
 %% for week in month.weeks
 %% set row = loop.index
 %% for cell in week
 %% if cell
-%% set rule = "none"
-%% for e in cell.entries
-%% if existsIn(e.data, "fasting")
-%% set rule = dump(e.data.fasting)
-%% endif
-%% endfor
 %% set fill = "#fff"
-%% if rule == "no_meat"
-%% set fill = "#ffa500"
-%% else if rule == "no_dairy"
-%% set fill = "#add8e6"
-%% else if rule == "no_fish"
-%% set fill = "#da70d6"
-%% else if rule == "no_oil"
-%% set fill = "#f00"
+%% if existsIn(cell.data, "fasting")
+%% set fill = at(fills, cell.data.fasting)
 %% endif
 <rect x="{{ loop.index * 8 }}" y="{{ row * 6 + 11 }}" width="8" height="6" fill="{{ fill }}" stroke="#888" stroke-width="0.2"/>
 <text x="{{ loop.index * 8 + 4 }}" y="{{ row * 6 + 15.2 }}" text-anchor="middle" font-size="3.2">{{ cell.day }}</text>
@@ -39,6 +28,6 @@
 %% for k in ["none", "no_meat", "no_dairy", "no_fish", "no_oil"]
 %% set lx = (loop.index % 2) * 59
 %% set ly = 153 + ((loop.index - loop.index % 2) / 2) * 5
-<rect x="{{ lx }}" y="{{ ly }}" width="4" height="4" fill="{{ at(["#fff", "#ffa500", "#add8e6", "#da70d6", "#f00"], loop.index) }}" stroke="#888" stroke-width="0.2"/>
+<rect x="{{ lx }}" y="{{ ly }}" width="4" height="4" fill="{{ at(fills, k) }}" stroke="#888" stroke-width="0.2"/>
 <text x="{{ lx + 5.5 }}" y="{{ ly + 3 }}" font-size="2.8">{{ escape_html(at(ui, k)) }}</text>
 %% endfor
