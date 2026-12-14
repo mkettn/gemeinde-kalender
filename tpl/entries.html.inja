@@ -42,11 +42,15 @@ li:target { background: var(--hl); }
 <ul>
 %% for day in month.days
 %% for e in day.entries
+%% set summary = e.name
+%% if e.title != ""
+%% set summary = e.name + ": " + e.title
+%% endif
 <li {% if loop.is_first %}id="{{ day.date }}"{% endif %}>
-%% if e.description != "" and e.file.extension == ".md"
-<span class="date">{{ day.day }}. {{ escape_html(month.name) }}, {{ escape_html(day.weekday_name) }}</span><a href="{{ e.file.stem }}.html">{{ escape_html(e.summary) }}</a><span class="type">{{ escape_html(e.type) }}</span>
+%% if e._file.extension == ".md"
+<span class="date">{{ day.day }}. {{ escape_html(month.name) }}, {{ escape_html(day.weekday_name) }}</span><a href="{{ e._file.stem }}.html">{{ escape_html(summary) }}</a><span class="type">{{ escape_html(e.type) }}</span>
 %% else
-<span class="date">{{ day.day }}. {{ escape_html(month.name) }}, {{ escape_html(day.weekday_name) }}</span>{{ escape_html(e.summary) }}<span class="type">{{ escape_html(e.type) }}</span>
+<span class="date">{{ day.day }}. {{ escape_html(month.name) }}, {{ escape_html(day.weekday_name) }}</span>{{ escape_html(summary) }}<span class="type">{{ escape_html(e.type) }}</span>
 %% endif
 </li>
 %% endfor

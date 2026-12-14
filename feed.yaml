@@ -3,5 +3,7 @@
 template_dir: [tpl, /usr/local/lib/byzantine-cal/tpl]
 lang_dir: [lang, /usr/local/lib/byzantine-cal/lang]
 entries: [entries/de, entries/en]
+vars:
+  base_url: https://mkettn.github.io/gemeinde-kalender/
 outputs:
   - {backend: events, template: feed.atom.inja, file: feed.atom, filter: {type: [saint, event]}}

@@ -1,0 +1,8 @@
+%% for f in files
+%% if f.extension == ".md"
+# {{ escape_markdown(at(f.entries, 0).name) }}
+
+{{ read_file_content(f.path) }}
+
+%% endif
+%% endfor
