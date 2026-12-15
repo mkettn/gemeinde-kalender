@@ -5,9 +5,9 @@
 %% for month in months
 %% set x = (loop.index % 2) * 59
 %% set y = floor(loop.index / 2) * 50
-\node[font=\bfseries\small] at ({{ x + 28 }}, {{ y + 3 }}) { {{ month.name }}};
+\node at ({{ x + 28 }}, {{ y + 3 }}) { {{ month.name }}};
 %% for k in ["wd_1", "wd_2", "wd_3", "wd_4", "wd_5", "wd_6", "wd_7"]
-\node[font=\tiny, text=gray] at ({{ x + loop.index * 8 + 4 }}, {{ y + 8 }}) { {{ at(ui, k) }}};
+\node[text=gray] at ({{ x + loop.index * 8 + 4 }}, {{ y + 8 }}) { {{ at(ui, k) }}};
 %% endfor
 %% for week in month.weeks
 %% set row = loop.index
@@ -18,13 +18,13 @@
 %% set colour = at(colours, cell.data.fasting)
 %% endif
 \filldraw[fill={{ colour }}, draw=gray] ({{ x + loop.index * 8 }}, {{ y + row * 6 + 11 }}) rectangle +(8, 6);
-\node[font=\scriptsize] at ({{ x + loop.index * 8 + 4 }}, {{ y + row * 6 + 14 }}) { {{ cell.day }}};
+\node at ({{ x + loop.index * 8 + 4 }}, {{ y + row * 6 + 14 }}) { {{ cell.day }}};
 %% endif
 %% endfor
 %% endfor
 %% endfor
 %% for k in ["none", "no_meat", "no_dairy", "no_fish", "no_oil"]
 \filldraw[fill={{ at(colours, k) }}, draw=gray] ({{ (loop.index % 2) * 59 }}, {{ 153 + floor(loop.index / 2) * 5 }}) rectangle +(4, 4);
-\node[font=\scriptsize, anchor=west] at ({{ (loop.index % 2) * 59 + 5.5 }}, {{ 155 + floor(loop.index / 2) * 5 }}) { {{ at(ui, k) }}};
+\node[anchor=west] at ({{ (loop.index % 2) * 59 + 5.5 }}, {{ 155 + floor(loop.index / 2) * 5 }}) { {{ at(ui, k) }}};
 %% endfor
 \end{tikzpicture}
