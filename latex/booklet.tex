@@ -1,4 +1,15 @@
-% Preamble of the booklet: A5, one column, a serif face, months and saints as headings.
+% The booklet. The texts of the year come from byzantine-cal and pandoc (the fragments meta.tex, summary.tex and
+% saints.tex, written next to the pdf), the layout is all here. Build: see build.sh.
+\documentclass[a5paper,fontsize=10pt,DIV=12,open=any]{scrbook}
+\input{meta}   % \BookLang, \BookTitle, \BookStyle, \BookYear and the names of the parts
+\usepackage[\BookLang]{babel}
+\usepackage[margin=15mm,top=16mm,bottom=18mm]{geometry}
+\usepackage{tikz}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+% What the LaTeX of pandoc needs.
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{mathpazo}
@@ -6,6 +17,12 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \definecolor{accent}{HTML}{7A1F2B}
+% The colours of the fasting rules, as on the website.
+\definecolor{fastnone}{HTML}{FFFFFF}
+\definecolor{fastnomeat}{HTML}{FFA500}
+\definecolor{fastnodairy}{HTML}{ADD8E6}
+\definecolor{fastnofish}{HTML}{DA70D6}
+\definecolor{fastnooil}{HTML}{FF0000}
 \usepackage{titlesec}
 \titleformat{\chapter}{\sffamily\huge\color{accent}}{}{0pt}{}
 \titlespacing*{\chapter}{0pt}{0pt}{2ex}
@@ -32,3 +49,24 @@
 % The tables of the calendar summary: smaller, and a little tighter.
 \usepackage{etoolbox}
 \AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.05}}
+
+\title{\BookTitle}
+\subtitle{\BookStyle}
+\author{Gemeinde-Kalender}
+\date{\BookYear}
+
+\begin{document}
+\maketitle
+
+\chapter{\BookCalendar}
+\section{\BookOverview}
+\begin{center}
+\resizebox{0.84\textwidth}{!}{\input{half-1/fasting}}
+
+\resizebox{0.84\textwidth}{!}{\input{half-2/fasting}}
+\end{center}
+\input{summary}
+
+\chapter{\BookSaints}
+\input{saints}
+\end{document}

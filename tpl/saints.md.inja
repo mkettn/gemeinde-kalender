@@ -1,8 +1,8 @@
 %% for f in files
 %% if f.extension == ".md"
-# {{ escape_markdown(at(f.entries, 0).name) }}
+## {{ escape_markdown(f.entry_name) }}
 
-{{ read_file_content(f.path) }}
+{{ read_file_content(f.path, 1) }}
 
 %% endif
 %% endfor
