@@ -1,0 +1,12 @@
+%% set style = ui.style_new
+%% if offset_days == 13
+%% set style = ui.style_old
+%% endif
+% Written by byzantine-cal for latex/booklet.tex. The texts are plain (no special LaTeX characters), and the space after each brace keeps the template language apart from the TeX braces.
+\newcommand{\BookLang}{ {{ ui.latex_lang }}}
+\newcommand{\BookTitle}{ {{ ui.booklet_title }}}
+\newcommand{\BookStyle}{ {{ style }}}
+\newcommand{\BookYear}{ {{ year }}}
+\newcommand{\BookCalendar}{ {{ ui.booklet_calendar }}}
+\newcommand{\BookOverview}{ {{ ui.fasting_overview }}}
+\newcommand{\BookSaints}{ {{ ui.booklet_saints }}}
