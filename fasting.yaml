@@ -5,4 +5,4 @@ lang_dir: [lang, /usr/local/lib/byzantine-cal/lang]
 language: de_DE
 entries: [entries/de, entries/en]
 outputs:
-  - {backend: calendar, template: fasting.svg.inja, file: fasting.svg}
+  - {backend: calendar, template: fasting.tex.inja, file: fasting.tex}

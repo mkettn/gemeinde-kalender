@@ -4,7 +4,7 @@
 \input{meta}   % \BookLang, \BookTitle, \BookStyle, \BookYear and the names of the parts
 \usepackage[\BookLang]{babel}
 \usepackage[margin=15mm,top=16mm,bottom=18mm]{geometry}
-\usepackage{graphicx}
+\usepackage{tikz}
 \usepackage{hyperref}
 \hypersetup{hidelinks}
 % What the LaTeX of pandoc needs.
@@ -17,6 +17,12 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \definecolor{accent}{HTML}{7A1F2B}
+% The colours of the fasting rules, as on the website.
+\definecolor{fastnone}{HTML}{FFFFFF}
+\definecolor{fastnomeat}{HTML}{FFA500}
+\definecolor{fastnodairy}{HTML}{ADD8E6}
+\definecolor{fastnofish}{HTML}{DA70D6}
+\definecolor{fastnooil}{HTML}{FF0000}
 \usepackage{titlesec}
 \titleformat{\chapter}{\sffamily\huge\color{accent}}{}{0pt}{}
 \titlespacing*{\chapter}{0pt}{0pt}{2ex}
@@ -55,9 +61,9 @@
 \chapter{\BookCalendar}
 \section{\BookOverview}
 \begin{center}
-\includegraphics[width=0.84\textwidth,height=0.84\textheight,keepaspectratio]{half-1/fasting.pdf}
+\resizebox{0.84\textwidth}{!}{\input{half-1/fasting}}
 
-\includegraphics[width=0.84\textwidth,height=0.84\textheight,keepaspectratio]{half-2/fasting.pdf}
+\resizebox{0.84\textwidth}{!}{\input{half-2/fasting}}
 \end{center}
 \input{summary}
 
