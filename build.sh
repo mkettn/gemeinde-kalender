@@ -8,11 +8,16 @@ year="${YEAR:-$(date +%Y)}"
 
 rm -rf site && mkdir site && cp index.html site/
 
-# After byzantine-cal: the pages of the saints (pages.sh) and the booklet (pandoc) of one output directory, then the temporary files go.
+# After byzantine-cal: the pages of the saints (pages.sh) and the booklet of one output directory, then the temporary
+# files go. pandoc only makes LaTeX of the Markdown (summary and saints), latex/booklet.tex is the document.
 finish() {
   sh "$1"/pages.sh
-  pandoc --defaults=pandoc/booklet.yaml --resource-path="$1" "$1"/booklet.md "$1"/saints.md -o "$1"/booklet.pdf
-  rm -r "$1"/pages.sh "$1"/booklet.md "$1"/saints.md "$1"/half-1 "$1"/half-2
+  pandoc -f markdown -t latex --top-level-division=chapter "$1"/summary.md -o "$1"/summary.tex
+  pandoc -f markdown -t latex --top-level-division=chapter "$1"/saints.md -o "$1"/saints.tex
+  rsvg-convert -f pdf -o "$1"/half-1/fasting.pdf "$1"/half-1/fasting.svg
+  rsvg-convert -f pdf -o "$1"/half-2/fasting.pdf "$1"/half-2/fasting.svg
+  TEXINPUTS="$1": pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$1" -jobname=booklet latex/booklet.tex > "$1"/booklet.log || { tail -30 "$1"/booklet.log; exit 1; }
+  rm -r "$1"/pages.sh "$1"/summary.md "$1"/saints.md "$1"/summary.tex "$1"/saints.tex "$1"/meta.tex "$1"/half-1 "$1"/half-2 "$1"/booklet.log "$1"/booklet.aux "$1"/booklet.out
 }
 
 # Each variant: the fasting overview of the booklet (the halves of the year), then the site, then finish.
