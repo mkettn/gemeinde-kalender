@@ -15,13 +15,13 @@
 <a href="index.html">{{ escape_html(ui.title) }}</a>
 <a href="entries.html">{{ escape_html(ui.entries) }}</a>
 <a href="fasting.ics">{{ escape_html(ui.download) }}</a>
-<a href="../feed.atom">{{ escape_html(ui.feed) }}</a>
+<a href="../../../{{ style }}/{{ ui.lang }}/feed.atom">{{ escape_html(ui.feed) }}</a>
 <a href="booklet.pdf">{{ escape_html(ui.booklet) }}</a>
-<a href="../../../{{ other_style }}/{{ ui.lang }}/{{ year }}/{{ page }}">{{ escape_html(other_style_name) }}</a>
-<a href="../../{{ ui.other_dir }}/{{ year }}/{{ page }}" lang="{{ ui.other_dir }}">{{ escape_html(ui.other_name) }}</a>
+<a href="../../{{ other_style }}/{{ ui.lang }}/{{ page }}">{{ escape_html(other_style_name) }}</a>
+<a href="../{{ ui.other_dir }}/{{ page }}" lang="{{ ui.other_dir }}">{{ escape_html(ui.other_name) }}</a>
 <span class="years">
-<a href="../{{ LAST_YEAR }}/{{ page }}"{% if LAST_YEAR == year %} class="current"{% endif %}>{{ LAST_YEAR }}</a>
-<a href="../{{ THIS_YEAR }}/{{ page }}"{% if THIS_YEAR == year %} class="current"{% endif %}>{{ THIS_YEAR }}</a>
-<a href="../{{ NEXT_YEAR }}/{{ page }}"{% if NEXT_YEAR == year %} class="current"{% endif %}>{{ NEXT_YEAR }}</a>
+<a href="../../../{{ LAST_YEAR }}/{{ style }}/{{ ui.lang }}/{{ page }}"{% if LAST_YEAR == year %} class="current"{% endif %}>{{ LAST_YEAR }}</a>
+<a href="../../../{{ THIS_YEAR }}/{{ style }}/{{ ui.lang }}/{{ page }}"{% if THIS_YEAR == year %} class="current"{% endif %}>{{ THIS_YEAR }}</a>
+<a href="../../../{{ NEXT_YEAR }}/{{ style }}/{{ ui.lang }}/{{ page }}"{% if NEXT_YEAR == year %} class="current"{% endif %}>{{ NEXT_YEAR }}</a>
 </span>
 </nav>

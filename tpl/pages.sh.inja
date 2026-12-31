@@ -3,9 +3,11 @@
 set -e
 export LC_ALL=C.UTF-8   # pandoc reads the names on its command line as UTF-8
 dir=$(dirname "$0")     # the pages go next to this script, into the output directory
+%% set style = "new"
 %% set other_style = "old"
 %% set other_style_name = ui.style_old
 %% if offset_days == 13
+%% set style = "old"
 %% set other_style = "new"
 %% set other_style_name = ui.style_new
 %% endif
@@ -14,7 +16,7 @@ dir=$(dirname "$0")     # the pages go next to this script, into the output dire
 pandoc -f markdown -s --template=pandoc/entry.html --metadata-file={{ escape_sh("lang/" + ui.lang_file + ".yaml") }} \
   -M pagetitle={{ escape_sh(f.entry_name) }} -M page={{ escape_sh(f.stem + ".html") }} \
   -M year={{ year }} -M last_year={{ LAST_YEAR }} -M this_year={{ THIS_YEAR }} -M next_year={{ NEXT_YEAR }} \
-  -M style_other={{ escape_sh(other_style) }} -M style_other_name={{ escape_sh(other_style_name) }} \
+  -M style={{ style }} -M style_other={{ escape_sh(other_style) }} -M style_other_name={{ escape_sh(other_style_name) }} \
   -o "$dir"/{{ escape_sh(f.stem + ".html") }} {{ escape_sh(f.path) }}
 %% endif
 %% endfor
