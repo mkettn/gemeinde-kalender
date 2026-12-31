@@ -8,14 +8,20 @@
 .site { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; justify-content: center; padding: .6rem 0; border-bottom: 1px solid #888; margin-bottom: 1rem; }
 .site a { text-decoration: none; font-weight: bold; }
 .site a:hover { text-decoration: underline; }
+.site .years { display: flex; gap: .8rem; }
 .site a.current { text-decoration: underline; }
 </style>
 <nav class="site noprint">
 <a href="index.html">{{ escape_html(ui.title) }}</a>
 <a href="entries.html">{{ escape_html(ui.entries) }}</a>
 <a href="fasting.ics">{{ escape_html(ui.download) }}</a>
-<a href="feed.atom">{{ escape_html(ui.feed) }}</a>
+<a href="../feed.atom">{{ escape_html(ui.feed) }}</a>
 <a href="booklet.pdf">{{ escape_html(ui.booklet) }}</a>
-<a href="../../{{ other_style }}/{{ ui.lang }}/{{ page }}">{{ escape_html(other_style_name) }}</a>
-<a href="../{{ ui.other_dir }}/{{ page }}" lang="{{ ui.other_dir }}">{{ escape_html(ui.other_name) }}</a>
+<a href="../../../{{ other_style }}/{{ ui.lang }}/{{ year }}/{{ page }}">{{ escape_html(other_style_name) }}</a>
+<a href="../../{{ ui.other_dir }}/{{ year }}/{{ page }}" lang="{{ ui.other_dir }}">{{ escape_html(ui.other_name) }}</a>
+<span class="years">
+<a href="../{{ LAST_YEAR }}/{{ page }}"{% if LAST_YEAR == year %} class="current"{% endif %}>{{ LAST_YEAR }}</a>
+<a href="../{{ THIS_YEAR }}/{{ page }}"{% if THIS_YEAR == year %} class="current"{% endif %}>{{ THIS_YEAR }}</a>
+<a href="../{{ NEXT_YEAR }}/{{ page }}"{% if NEXT_YEAR == year %} class="current"{% endif %}>{{ NEXT_YEAR }}</a>
+</span>
 </nav>
