@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the whole site into site/<year>/<style>/<lang>/: old and new calendar, German and English, for last year,
-# this year and next year, and the feeds. Needs byzantine-cal (a release with -D), pandoc and TeX Live, see README.md.
+# this year and next year, and the feeds. Needs byzantine-cal (v0.7.0 or newer), pandoc and TeX Live, see README.md.
 # YEAR=2027 ./build.sh takes 2027 as "this year" instead of the current one.
 set -e
 cd "$(dirname "$0")"
