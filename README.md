@@ -12,7 +12,7 @@ as one HTML page with a grid of all months, plus an iCalendar file.
 - `feed.yaml` and `tpl/feed.atom.inja`: the Atom feed `site/<style>/<lang>/feed.atom` (next to the year folders, it is not repeated per year) with the saints and feasts of the last 7 days, one item per day. It is its own project file because `--range` limits a whole run. The workflow runs every day (cron) to move the window
 - `.github/workflows/pages.yml` installs the byzantine-cal release and the tools, runs `build.sh` and deploys `site/`
 
-Locally, with a byzantine-cal release installed in `/usr/local` (and pandoc and TeX Live, see the workflow): `./build.sh` builds the whole site into `site/` (`YEAR=2027 ./build.sh` takes another year as "this year"; it needs a byzantine-cal with `-D`, newer than v0.6.0).
+Locally, with a byzantine-cal release installed in `/usr/local` (and pandoc and TeX Live, see the workflow): `./build.sh` builds the whole site into `site/` (`YEAR=2027 ./build.sh` takes another year as "this year"; it needs byzantine-cal v0.7.0 or newer for `-D`).
 
 Known limitation: the feast-day exceptions in the Apostles' Fast (24.06, 28.06) are also set in years
 where the fast is shorter than that (new calendar, very late Pascha).
